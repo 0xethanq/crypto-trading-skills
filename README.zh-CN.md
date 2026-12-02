@@ -4,7 +4,7 @@
 
 **收录 16 大主流交易所与 DEX · 103 个可直装技能包 + 164 个技能全量索引**
 
-[English](README.md) · **简体中文** · [中文站点目录](https://tradeskill.si/) · [来源与 Commit 锁定](SOURCES.md) · [AstraQuant 量化终端](https://astraquant.top/)
+[English](README.md) · **简体中文** · [中文站点目录](https://tradeskill.si/) · [来源与 Commit 锁定](SOURCES.md) · AstraQuant 实盘: [OKX](https://astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
 
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-103_可直装-10b981?style=flat-square)](catalog.json)
 [![Exchanges & DEXs](https://img.shields.io/badge/覆盖平台-16_家-3b82f6?style=flat-square)](https://tradeskill.si/)
@@ -382,9 +382,15 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 
 ---
 
-## 姊妹开源项目：AstraQuant（7×24 OKX AI 量化交易终端）
+## 姊妹开源引擎：AstraQuant 三大单所量化实盘终端
 
-除了在 Claude Code / Cursor 等助手内按需调用技能，如需 7×24 小时无人值守自动化实盘节点与可视化看板，可部署姊妹项目 **[AstraQuant (astraquant.top)](https://astraquant.top/)**（[`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent)）—— 原生直连 OKX V5，内置多模型 AI 投委会、17 项 Fail-Closed 物理风控闸门与 20% OKX 官方返佣引导。需要专属交易所版本？可访问 **[AstraQuant Gate 专版 (gate.astraquant.top)](https://gate.astraquant.top/)**（[`0xethanq/astra-quant-gate`](https://github.com/0xethanq/astra-quant-gate)）体验 **Gate.io V4 USDT 永续专版**，或访问 **[AstraQuant Binance 专版 (bn.astraquant.top)](https://bn.astraquant.top/)**（[`0xethanq/astra-quant-binance`](https://github.com/0xethanq/astra-quant-binance)）体验 **币安 USDⓈ-M 永续专版**。
+除了在 Claude Code / Cursor 等助手内按需调用技能，如需 7×24 小时无人值守自动化实盘节点与可视化看板，可部署姊妹项目 **AstraQuant** 对应单所专版（内置多模型 AI 投委会、Fail-Closed 物理风控闸门、云端止损保护与 20% 官方返佣引导）：
+
+| 专版 | 覆盖交易所 | 在线实盘终端 | GitHub 仓库 | 图文部署指南 |
+|---|---|---|---|---|
+| **AstraQuant · OKX** | OKX V5 永续合约 | [astraquant.top](https://astraquant.top/) | [`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent) | [OKX 实战指南](https://tradeskill.si/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) |
+| **AstraQuant · Gate** | Gate.io V4 USDT 永续 | [gate.astraquant.top](https://gate.astraquant.top/) | [`0xethanq/astra-quant-gate`](https://github.com/0xethanq/astra-quant-gate) | [Gate 专版指南](https://tradeskill.si/guides/astraquant-247-gate-ai-trading-bot.html) |
+| **AstraQuant · Binance** | 币安 USDⓈ-M 永续 | [bn.astraquant.top](https://bn.astraquant.top/) | [`0xethanq/astra-quant-binance`](https://github.com/0xethanq/astra-quant-binance) | [Binance 专版指南](https://tradeskill.si/guides/astraquant-247-binance-ai-trading-bot.html) |
 
 ---
 

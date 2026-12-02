@@ -34,7 +34,7 @@ python3 scripts/funding_scanner.py --self-test
 ### How to Interpret & Route Execution After Scanning
 - **Interval normalization**: Hyperliquid settles funding every **1h**, while OKX, Gate, Bitget, Binance, and Bybit settle every **8h** (or 4h/1h on select pairs). `funding_scanner.py` normalizes every venue onto an equivalent **8h rate (%)** and **annualized APR (%)** plus **mark-price basis (bps)** (`(short_mark - long_mark) / long_mark * 10000`).
 - **Geo-blocked venues degrade cleanly**: If an endpoint returns HTTP 403/451 (e.g. Binance/Bybit from restricted regions), the scanner reports the status and computes live spreads across all reachable venues (e.g. Hyperliquid, OKX, Gate, Bitget).
-- **Execution handoff**: Once an opportunity clears slippage and fees, route execution to the matching venue skills in this hub (`hyperliquid-orders` / `hyperliquid-positions`, `okx-cex-trade`, `gate-cex-trade`, `binance`, `bitget-agent-skill`), or pair with **[AstraQuant](https://astraquant.top/)** (`0xethanq/astra-quant-agent`) for 24/7 automated OKX execution.
+- **Execution handoff**: Once an opportunity clears slippage and fees, route execution to the matching venue skills in this hub (`hyperliquid-orders` / `hyperliquid-positions`, `okx-cex-trade`, `gate-cex-trade`, `binance`, `bitget-agent-skill`), or pair with **[AstraQuant](https://astraquant.top/)** (`0xethanq/astra-quant-agent` for OKX V5, **[gate.astraquant.top](https://gate.astraquant.top/)** / `0xethanq/astra-quant-gate` for Gate V4, and **[bn.astraquant.top](https://bn.astraquant.top/)** / `0xethanq/astra-quant-binance` for Binance USDⓈ-M) for 24/7 automated execution.
 
 ## 2. Detect Active Agent Skills Directory
 

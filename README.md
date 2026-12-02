@@ -4,7 +4,7 @@
 
 **103 ready-to-install AI Agent skills + 164 catalog entries across 16 crypto exchanges & DEXs**
 
-**English** · [简体中文](README.zh-CN.md) · [Official Web Directory](https://tradeskill.si/en/) · [Source & Commit Locks](SOURCES.md) · [AstraQuant 24/7 Bot](https://astraquant.top/)
+**English** · [简体中文](README.zh-CN.md) · [Official Web Directory](https://tradeskill.si/en/) · [Source & Commit Locks](SOURCES.md) · AstraQuant: [OKX](https://astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
 
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-103_Bundled-10b981?style=flat-square)](catalog.json)
 [![Exchanges & DEXs](https://img.shields.io/badge/Exchanges_%26_DEXs-16_Supported-3b82f6?style=flat-square)](https://tradeskill.si/en/)
@@ -384,9 +384,15 @@ Active official invitation links listed on [tradeskill.si/en/rebates.html](https
 
 ---
 
-## Sister Project: AstraQuant (24/7 OKX AI Trading Bot)
+## Sister Engines: AstraQuant Family (24/7 Self-Hosted Quant Terminals)
 
-Need unattended 24/7 algorithmic trading instead of manual IDE sessions? Pair these AI skills with **[AstraQuant (astraquant.top)](https://astraquant.top/)** ([`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent)) — an open-source, self-hosted OKX investment-committee quant engine featuring 17 fail-closed physical risk gates, cloud OCO stop-losses, and integrated 20% OKX fee rebates. Need dedicated editions? Use **[AstraQuant Gate Edition (gate.astraquant.top)](https://gate.astraquant.top/)** ([`0xethanq/astra-quant-gate`](https://github.com/0xethanq/astra-quant-gate)) for **Gate.io V4 USDT-M** or **[AstraQuant Binance Edition (bn.astraquant.top)](https://bn.astraquant.top/)** ([`0xethanq/astra-quant-binance`](https://github.com/0xethanq/astra-quant-binance)) for **Binance USDⓈ-M**.
+Need unattended 24/7 algorithmic trading instead of manual IDE sessions? Pair these AI skills with the dedicated single-venue **AstraQuant** terminals — featuring multi-model AI investment-committee reasoning, fail-closed physical risk gates, cloud OCO/Algo stop-losses, and 20% fee rebate alignment:
+
+| Edition | Exchange Stack | Live Demo Terminal | GitHub Repository | Setup & Rebate Guide |
+|---|---|---|---|---|
+| **AstraQuant · OKX** | OKX V5 Perpetuals | [astraquant.top](https://astraquant.top/) | [`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent) | [OKX Guide](https://tradeskill.si/en/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) |
+| **AstraQuant · Gate** | Gate.io V4 USDT-M | [gate.astraquant.top](https://gate.astraquant.top/) | [`0xethanq/astra-quant-gate`](https://github.com/0xethanq/astra-quant-gate) | [Gate Guide](https://tradeskill.si/en/guides/astraquant-247-gate-ai-trading-bot.html) |
+| **AstraQuant · Binance** | Binance USDⓈ-M | [bn.astraquant.top](https://bn.astraquant.top/) | [`0xethanq/astra-quant-binance`](https://github.com/0xethanq/astra-quant-binance) | [Binance Guide](https://tradeskill.si/en/guides/astraquant-247-binance-ai-trading-bot.html) |
 
 ---
 
