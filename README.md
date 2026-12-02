@@ -365,6 +365,9 @@ Read full bilingual engineering guides, keyless market workflows, and exchange c
 - [DEX AI Trading Guide: Uniswap vs Jupiter vs OKX OnchainOS Skills](https://tradeskill.si/en/guides/dex-ai-trading-uniswap-vs-jupiter.html) — Compare official DEX AI skills from Uniswap Labs (Swap, v3/v4 LP, DCA, Hook security), Jupiter Solana (Swap v2, Lend, VRFD), and OKX OnchainOS.
 - [24/7 OKX AI Trading Bot: AstraQuant & 20% Rebate Guide](https://tradeskill.si/en/guides/astraquant-247-okx-ai-trading-bot.html) — Pair TradeSkill exchange skills with AstraQuant (astraquant.top): multi-model AI Council, 17 fail-closed risk gates, and 20% OKX fee rebates.
 - [Hyperliquid AI Trading Agent Guide: API Wallet & Funding Arb](https://tradeskill.si/en/guides/hyperliquid-ai-trading-agent-guide.html) — Run 8 MIT Hyperliquid AI skills in Claude Code or Cursor: keyless L2 orderbooks, 1h funding scans, trade-only API Wallets, TWAP, and cross-venue arb.
+- [AstraQuant v9.2 Guide: AI Assistant, 48 Risk Settings & Scale-Out](https://tradeskill.si/en/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) — Manage 48 risk settings for OKX demo and live trading in AstraQuant. Preview and approve Agent proposals, set smart order routing, and configure TP1/TP2 exits.
+- [24/7 Gate AI Trading Bot AstraQuant Edition Setup & 20% Rebate Guide](https://tradeskill.si/en/guides/astraquant-247-gate-ai-trading-bot.html) — Pair TradeSkill Gate skills with AstraQuant Gate Edition (gate.astraquant.top) for 24/7 Gate V4 USDT perps, cloud SL/TP, and 20% fee rebates.
+- [AstraQuant Binance Edition: 24/7 USDⓈ-M Bot & 20% Rebate](https://tradeskill.si/en/guides/astraquant-247-binance-ai-trading-bot.html) — Pair TradeSkill Binance skills with AstraQuant Binance Edition (bn.astraquant.top) for 24/7 USDⓈ-M perps, algo SL/TP, and 20% fee rebates.
 
 ---
 
@@ -383,7 +386,7 @@ Active official invitation links listed on [tradeskill.si/en/rebates.html](https
 
 ## Sister Project: AstraQuant (24/7 OKX AI Trading Bot)
 
-Need unattended 24/7 algorithmic trading instead of manual IDE sessions? Pair these AI skills with **[AstraQuant (astraquant.top)](https://astraquant.top/)** ([`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent)) — an open-source, self-hosted OKX investment-committee quant engine featuring 17 fail-closed physical risk gates, cloud OCO stop-losses, and integrated 20% OKX fee rebates.
+Need unattended 24/7 algorithmic trading instead of manual IDE sessions? Pair these AI skills with **[AstraQuant (astraquant.top)](https://astraquant.top/)** ([`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent)) — an open-source, self-hosted OKX investment-committee quant engine featuring 17 fail-closed physical risk gates, cloud OCO stop-losses, and integrated 20% OKX fee rebates. Need dedicated editions? Use **[AstraQuant Gate Edition (gate.astraquant.top)](https://gate.astraquant.top/)** ([`0xethanq/astra-quant-gate`](https://github.com/0xethanq/astra-quant-gate)) for **Gate.io V4 USDT-M** or **[AstraQuant Binance Edition (bn.astraquant.top)](https://bn.astraquant.top/)** ([`0xethanq/astra-quant-binance`](https://github.com/0xethanq/astra-quant-binance)) for **Binance USDⓈ-M**.
 
 ---
 

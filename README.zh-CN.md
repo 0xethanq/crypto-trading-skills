@@ -363,6 +363,9 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 - [链上 DEX AI 交易指南：Uniswap vs Jupiter vs OnchainOS 多链技能对比](https://tradeskill.si/guides/dex-ai-trading-uniswap-vs-jupiter.html) — 深度对比 Uniswap Labs（8 个 Swap/v4 LP/DCA/Hook 安全审计技能）、Jupiter（Solana Swap v2/Lend/Perps）与 OKX OnchainOS 链上技能使用边界与私钥安全。
 - [7×24 小时无人值守 OKX AI 量化终端：AstraQuant 部署与 20% 返佣实战指南](https://tradeskill.si/guides/astraquant-247-okx-ai-trading-bot.html) — 详解如何将 TradeSkill（Claude Code / Cursor 交易所技能）与姊妹开源终端 AstraQuant (astraquant.top) 组合：15 分钟周期 AI 投委会协同、17 项物理风控与 20% 永久返佣。
 - [Hyperliquid AI 交易 Agent 实战指南：API 钱包与跨所资金费率套利](https://tradeskill.si/guides/hyperliquid-ai-trading-agent-guide.html) — 详解如何为 Claude Code 与 Cursor 接入 Hyperliquid 8 个 MIT 技能：免密 L2 盘口与小时费率扫描、仅交易 API Wallet 安全隔离、TWAP 与跨所资金费率套利实战。
+- [AstraQuant v9.2 实战教程：AI 助手、48 项风控与分批止盈](https://tradeskill.si/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) — 了解如何在 AstraQuant 管理 OKX 模拟盘与实盘的 48 项风控参数，预览 Agent 提案对风控阈值的影响，并审核配置变更。附智能委托和 TP1/TP2 分批止盈说明。
+- [7×24 小时 Gate AI 量化终端 AstraQuant 专版部署与 20% 返佣指南](https://tradeskill.si/guides/astraquant-247-gate-ai-trading-bot.html) — 结合 TradeSkill Gate 技能与 AstraQuant Gate 专版 (gate.astraquant.top) 搭建 7×24 USDT 永续量化终端，配双钥接入、条件单止损与 20% 返佣。
+- [AstraQuant Binance 专版教程：7x24 USDⓈ-M 量化与币安 20% 返佣](https://tradeskill.si/guides/astraquant-247-binance-ai-trading-bot.html) — 结合 TradeSkill 币安技能与 AstraQuant Binance 专版 (bn.astraquant.top) 搭建 7×24 USDⓈ-M 永续终端，配 HMAC 签名、Algo 止损与 20% 返佣。
 
 ---
 
@@ -381,7 +384,7 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 
 ## 姊妹开源项目：AstraQuant（7×24 OKX AI 量化交易终端）
 
-除了在 Claude Code / Cursor 等助手内按需调用技能，如需 7×24 小时无人值守自动化实盘节点与可视化看板，可部署姊妹项目 **[AstraQuant (astraquant.top)](https://astraquant.top/)**（[`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent)）—— 原生直连 OKX V5，内置多模型 AI 投委会、17 项 Fail-Closed 物理风控闸门与 20% OKX 官方返佣引导。
+除了在 Claude Code / Cursor 等助手内按需调用技能，如需 7×24 小时无人值守自动化实盘节点与可视化看板，可部署姊妹项目 **[AstraQuant (astraquant.top)](https://astraquant.top/)**（[`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent)）—— 原生直连 OKX V5，内置多模型 AI 投委会、17 项 Fail-Closed 物理风控闸门与 20% OKX 官方返佣引导。需要专属交易所版本？可访问 **[AstraQuant Gate 专版 (gate.astraquant.top)](https://gate.astraquant.top/)**（[`0xethanq/astra-quant-gate`](https://github.com/0xethanq/astra-quant-gate)）体验 **Gate.io V4 USDT 永续专版**，或访问 **[AstraQuant Binance 专版 (bn.astraquant.top)](https://bn.astraquant.top/)**（[`0xethanq/astra-quant-binance`](https://github.com/0xethanq/astra-quant-binance)）体验 **币安 USDⓈ-M 永续专版**。
 
 ---
 
