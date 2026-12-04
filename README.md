@@ -4,7 +4,7 @@
 
 **103 ready-to-install AI Agent skills + 164 catalog entries across 16 crypto exchanges & DEXs**
 
-**English** · [简体中文](README.zh-CN.md) · [Official Web Directory](https://tradeskill.si/en/) · [Source & Commit Locks](SOURCES.md) · AstraQuant: [OKX](https://astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
+**English** · [简体中文](README.zh-CN.md) · [Official Web Directory](https://tradeskill.si/en/) · [Source & Commit Locks](SOURCES.md) · AstraQuant: [Hub](https://astraquant.top/) · [OKX](https://okx.astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
 
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-103_Bundled-10b981?style=flat-square)](catalog.json)
 [![Exchanges & DEXs](https://img.shields.io/badge/Exchanges_%26_DEXs-16_Supported-3b82f6?style=flat-square)](https://tradeskill.si/en/)
@@ -363,7 +363,7 @@ Read full bilingual engineering guides, keyless market workflows, and exchange c
 - [Gate vs Bitget AI Trading Bots Guide: Research Intel vs UTA v3](https://tradeskill.si/en/guides/gate-bitget-ai-trading-bots-guide.html) — Compare Gate modular CLI/MCP trading & intel skills (20% rebate) against Bitget bgc UTA v3 and Bitget Wallet RWA skills (15% rebate).
 - [Coinbase vs Kraken vs Bybit AI Trading Skills Compared](https://tradeskill.si/en/guides/coinbase-kraken-bybit-ai-agent-comparison.html) — Compare Coinbase (CLI + hosted OAuth MCP + x402), Kraken (18 Rust CLI/MCP skills with zero-key paper trading), and Bybit V5 Trading Skills.
 - [DEX AI Trading Guide: Uniswap vs Jupiter vs OKX OnchainOS Skills](https://tradeskill.si/en/guides/dex-ai-trading-uniswap-vs-jupiter.html) — Compare official DEX AI skills from Uniswap Labs (Swap, v3/v4 LP, DCA, Hook security), Jupiter Solana (Swap v2, Lend, VRFD), and OKX OnchainOS.
-- [24/7 OKX AI Trading Bot: AstraQuant & 20% Rebate Guide](https://tradeskill.si/en/guides/astraquant-247-okx-ai-trading-bot.html) — Pair TradeSkill exchange skills with AstraQuant (astraquant.top): multi-model AI Council, 17 fail-closed risk gates, and 20% OKX fee rebates.
+- [24/7 OKX AI Trading Bot: AstraQuant & 20% Rebate Guide](https://tradeskill.si/en/guides/astraquant-247-okx-ai-trading-bot.html) — Pair TradeSkill exchange skills with AstraQuant (okx.astraquant.top): multi-model AI Council, 17 fail-closed risk gates, and 20% OKX fee rebates.
 - [Hyperliquid AI Trading Agent Guide: API Wallet & Funding Arb](https://tradeskill.si/en/guides/hyperliquid-ai-trading-agent-guide.html) — Run 8 MIT Hyperliquid AI skills in Claude Code or Cursor: keyless L2 orderbooks, 1h funding scans, trade-only API Wallets, TWAP, and cross-venue arb.
 - [AstraQuant v9.2 Guide: AI Assistant, 48 Risk Settings & Scale-Out](https://tradeskill.si/en/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) — Manage 48 risk settings for OKX demo and live trading in AstraQuant. Preview and approve Agent proposals, set smart order routing, and configure TP1/TP2 exits.
 - [24/7 Gate AI Trading Bot AstraQuant Edition Setup & 20% Rebate Guide](https://tradeskill.si/en/guides/astraquant-247-gate-ai-trading-bot.html) — Pair TradeSkill Gate skills with AstraQuant Gate Edition (gate.astraquant.top) for 24/7 Gate V4 USDT perps, cloud SL/TP, and 20% fee rebates.
@@ -390,7 +390,7 @@ Need unattended 24/7 algorithmic trading instead of manual IDE sessions? Pair th
 
 | Edition | Exchange Stack | Live Demo Terminal | GitHub Repository | Setup & Rebate Guide |
 |---|---|---|---|---|
-| **AstraQuant · OKX** | OKX V5 Perpetuals | [astraquant.top](https://astraquant.top/) | [`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent) | [OKX Guide](https://tradeskill.si/en/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) |
+| **AstraQuant · OKX** | OKX V5 Perpetuals | [okx.astraquant.top](https://okx.astraquant.top/) | [`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent) | [OKX Guide](https://tradeskill.si/en/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) |
 | **AstraQuant · Gate** | Gate.io V4 USDT-M | [gate.astraquant.top](https://gate.astraquant.top/) | [`0xethanq/astra-quant-gate`](https://github.com/0xethanq/astra-quant-gate) | [Gate Guide](https://tradeskill.si/en/guides/astraquant-247-gate-ai-trading-bot.html) |
 | **AstraQuant · Binance** | Binance USDⓈ-M | [bn.astraquant.top](https://bn.astraquant.top/) | [`0xethanq/astra-quant-binance`](https://github.com/0xethanq/astra-quant-binance) | [Binance Guide](https://tradeskill.si/en/guides/astraquant-247-binance-ai-trading-bot.html) |
 

@@ -4,7 +4,7 @@
 
 **收录 16 大主流交易所与 DEX · 103 个可直装技能包 + 164 个技能全量索引**
 
-[English](README.md) · **简体中文** · [中文站点目录](https://tradeskill.si/) · [来源与 Commit 锁定](SOURCES.md) · AstraQuant 实盘: [OKX](https://astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
+[English](README.md) · **简体中文** · [中文站点目录](https://tradeskill.si/) · [来源与 Commit 锁定](SOURCES.md) · AstraQuant 实盘: [三站导航](https://astraquant.top/) · [OKX](https://okx.astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
 
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-103_可直装-10b981?style=flat-square)](catalog.json)
 [![Exchanges & DEXs](https://img.shields.io/badge/覆盖平台-16_家-3b82f6?style=flat-square)](https://tradeskill.si/)
@@ -361,7 +361,7 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 - [Gate vs Bitget AI 交易与 Bot 机器人指南：投研风控 vs UTA 统一账户](https://tradeskill.si/guides/gate-bitget-ai-trading-bots-guide.html) — 对比 Gate 官方 CEX/Bot/情报风控 20 技能矩阵与 Bitget UTA v3 (bgc CLI) + Bitget Wallet RWA 链上套件，附 Gate 20% 与 Bitget 15% 返佣配置说明。
 - [Coinbase vs Kraken vs Bybit AI 技能对比：OAuth MCP、Rust 模拟盘与 V5 CLI](https://tradeskill.si/guides/coinbase-kraken-bybit-ai-agent-comparison.html) — 深入比较 Coinbase（CLI + 托管 OAuth MCP + x402）、Kraken（Rust 单二进制 + 内置免密 Paper 模拟盘 18 技能）与 Bybit V5 Trading Skill 适用场景。
 - [链上 DEX AI 交易指南：Uniswap vs Jupiter vs OnchainOS 多链技能对比](https://tradeskill.si/guides/dex-ai-trading-uniswap-vs-jupiter.html) — 深度对比 Uniswap Labs（8 个 Swap/v4 LP/DCA/Hook 安全审计技能）、Jupiter（Solana Swap v2/Lend/Perps）与 OKX OnchainOS 链上技能使用边界与私钥安全。
-- [7×24 小时无人值守 OKX AI 量化终端：AstraQuant 部署与 20% 返佣实战指南](https://tradeskill.si/guides/astraquant-247-okx-ai-trading-bot.html) — 详解如何将 TradeSkill（Claude Code / Cursor 交易所技能）与姊妹开源终端 AstraQuant (astraquant.top) 组合：15 分钟周期 AI 投委会协同、17 项物理风控与 20% 永久返佣。
+- [7×24 小时无人值守 OKX AI 量化终端：AstraQuant 部署与 20% 返佣实战指南](https://tradeskill.si/guides/astraquant-247-okx-ai-trading-bot.html) — 详解如何将 TradeSkill（Claude Code / Cursor 交易所技能）与姊妹开源终端 AstraQuant (okx.astraquant.top) 组合：15 分钟周期 AI 投委会协同、17 项物理风控与 20% 永久返佣。
 - [Hyperliquid AI 交易 Agent 实战指南：API 钱包与跨所资金费率套利](https://tradeskill.si/guides/hyperliquid-ai-trading-agent-guide.html) — 详解如何为 Claude Code 与 Cursor 接入 Hyperliquid 8 个 MIT 技能：免密 L2 盘口与小时费率扫描、仅交易 API Wallet 安全隔离、TWAP 与跨所资金费率套利实战。
 - [AstraQuant v9.2 实战教程：AI 助手、48 项风控与分批止盈](https://tradeskill.si/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) — 了解如何在 AstraQuant 管理 OKX 模拟盘与实盘的 48 项风控参数，预览 Agent 提案对风控阈值的影响，并审核配置变更。附智能委托和 TP1/TP2 分批止盈说明。
 - [7×24 小时 Gate AI 量化终端 AstraQuant 专版部署与 20% 返佣指南](https://tradeskill.si/guides/astraquant-247-gate-ai-trading-bot.html) — 结合 TradeSkill Gate 技能与 AstraQuant Gate 专版 (gate.astraquant.top) 搭建 7×24 USDT 永续量化终端，配双钥接入、条件单止损与 20% 返佣。
@@ -388,7 +388,7 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 
 | 专版 | 覆盖交易所 | 在线实盘终端 | GitHub 仓库 | 图文部署指南 |
 |---|---|---|---|---|
-| **AstraQuant · OKX** | OKX V5 永续合约 | [astraquant.top](https://astraquant.top/) | [`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent) | [OKX 实战指南](https://tradeskill.si/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) |
+| **AstraQuant · OKX** | OKX V5 永续合约 | [okx.astraquant.top](https://okx.astraquant.top/) | [`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent) | [OKX 实战指南](https://tradeskill.si/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) |
 | **AstraQuant · Gate** | Gate.io V4 USDT 永续 | [gate.astraquant.top](https://gate.astraquant.top/) | [`0xethanq/astra-quant-gate`](https://github.com/0xethanq/astra-quant-gate) | [Gate 专版指南](https://tradeskill.si/guides/astraquant-247-gate-ai-trading-bot.html) |
 | **AstraQuant · Binance** | 币安 USDⓈ-M 永续 | [bn.astraquant.top](https://bn.astraquant.top/) | [`0xethanq/astra-quant-binance`](https://github.com/0xethanq/astra-quant-binance) | [Binance 专版指南](https://tradeskill.si/guides/astraquant-247-binance-ai-trading-bot.html) |
 
