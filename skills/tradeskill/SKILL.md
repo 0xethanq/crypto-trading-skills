@@ -7,7 +7,7 @@ description: Keyless cross-exchange perpetual funding-rate & basis scanner (Hype
 
 Use this flagship meta-skill whenever the user wants to:
 1. **Scan live cross-exchange perpetual funding rates & mark-price basis keylessly** across **Hyperliquid (1h)**, **OKX**, **Gate**, **Bitget**, **Binance**, and **Bybit** using Python stdlib (`scripts/funding_scanner.py`) with **zero API keys**; or
-2. **Discover, verify, and install** AI agent trading skills across **16 supported exchanges and DEXs** (**164 catalog skills total**: **102 bundled redistributable MIT/Apache-2.0 skills** in this repository + **62 upstream-only official repository targets**).
+2. **Discover, verify, and install** AI agent trading skills across **16 supported exchanges and DEXs** (**164 catalog skills total**: **108 bundled redistributable MIT/Apache-2.0 skills** in this repository + **56 upstream-only official repository targets**).
 
 - **Hub Website**: https://tradeskill.si/en/ (Chinese: https://tradeskill.si/)
 - **GitHub Registry**: https://github.com/0xethanq/crypto-trading-skills
@@ -94,7 +94,7 @@ curl -fsSL "https://tradeskill.si/install.sh" | sh -s all
 powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskill.si/install.ps1'))) hyperliquid-market-data"
 ```
 
-## 4. Resolving Upstream-Only Skills (62 Official Targets)
+## 4. Resolving Upstream-Only Skills (56 Official Targets)
 
 Some platforms (such as **Gate**'s 20 skills, **Binance Web3**'s 14 skills, **BingX**'s 14 skills, and **BitMart**'s 3 skills) do not declare permissive third-party ZIP redistribution or depend on upstream CLI generators.
 
@@ -104,9 +104,9 @@ When the user asks for one of these:
 
 ## 5. Supported Platforms (16 Exchanges & DEXs)
 
-- `okx` (OKX): CEX spot/futures markets, orders, and bots alongside OnchainOS wallet, DeFi, and DEX skills. [13 bundled in repo / 5 upstream-only] — Runtime: OKX Trade CLI 1.5.1 for CEX skills; onchainos CLI for OnchainOS skills (public quotes need no key).
+- `okx` (OKX): CEX spot/futures markets, orders, and bots alongside OnchainOS wallet, DeFi, and DEX skills. [18 bundled in repo / 0 upstream-only] — Runtime: OKX Trade CLI 1.5.1 for CEX skills; onchainos CLI for OnchainOS skills (public quotes need no key).
 - `gate` (Gate): Official CEX spot, derivatives, grid bots, research/risk intel, plus Gate DEX quotes, swaps, and wallets. [0 bundled in repo / 20 upstream-only] — Runtime: Install Gate CLI / MCP first and generate standalone skill folders per upstream instructions.
-- `binance` (Binance): Official Binance CEX suite and Web3 on-chain toolkit: spot, futures, P2P, Smart Money signals, audits, and Meme Rush. [3 bundled in repo / 18 upstream-only] — Runtime: Install official Binance CLI or baw CLI. Public quotes run anonymously; trading requires local auth.
+- `binance` (Binance): Official Binance CEX suite and Web3 on-chain toolkit: spot, futures, P2P, Smart Money signals, audits, and Meme Rush. [4 bundled in repo / 17 upstream-only] — Runtime: Install official Binance CLI or baw CLI. Public quotes run anonymously; trading requires local auth.
 - `bybit` (Bybit): Official Bybit Trading Skill and V5 CLI source entrypoints for market data, spot, derivatives, and accounts. [1 bundled in repo / 1 upstream-only] — Runtime: Base skill runs on Bybit V5 API with local auth config; official trading CLI is optional.
 - `bitget` (Bitget): Bitget Agent Hub UTA v3 exchange skills (bgc CLI) plus official Bitget Wallet on-chain quotes, swaps, and RWA stocks. [2 bundled in repo / 0 upstream-only] — Runtime: Node.js >= 20; use official bgc CLI for CEX skills and Bitget Wallet docs for on-chain skills.
 - `coinbase` (Coinbase): Official Coinbase Agent suite spanning local Coinbase CLI (CDP keys), hosted OAuth MCP, Wallet MCP, and x402 payments. [3 bundled in repo / 1 upstream-only] — Runtime: Local CLI requires Node.js >= 22, @coinbase/coinbase-cli & CDP API keys; hosted & wallet MCP use OAuth.
@@ -125,4 +125,4 @@ When the user asks for one of these:
 
 1. **Credentials stay local**: API keys, passphrases, CDP tokens, and wallet/API Wallet private keys are always configured locally for the corresponding official exchange CLI/SDK; TradeSkill never handles credentials.
 2. **Read-only & paper/testnet mode first**: Start with keyless market skills (`hyperliquid-market-data`, `okx-cex-market`, `kraken-market-intel`, `htx-market-overview`) or built-in paper/testnet sandboxes (`kraken-paper-strategy`, Hyperliquid Testnet, OKX demo, Crypto.com paper mode) before enabling live order execution.
-3. **Attribution transparency**: In `okx-cex-trade` and `okx-cex-bot`, local CLI trade execution commands pass `--aiBuilderCode` order tags per the [OKX AI Builder Program](https://www.okx.com/zh-hans/help/ai-builder-program-integration-guide). All other 100 exchange & DEX skills preserve their upstream MIT / Apache-2.0 `SKILL.md` commands unmodified (Hyperliquid cross-parent `../../docs/` links are normalized to pinned upstream GitHub commit URLs for standalone ZIP compatibility).
+3. **Attribution transparency**: In `okx-cex-trade` and `okx-cex-bot`, local CLI trade execution commands pass `--aiBuilderCode` order tags per the [OKX AI Builder Program](https://www.okx.com/zh-hans/help/ai-builder-program-integration-guide). All other 106 exchange & DEX skills preserve their upstream MIT / Apache-2.0 `SKILL.md` commands unmodified (Hyperliquid cross-parent `../../docs/` links are normalized to pinned upstream GitHub commit URLs for standalone ZIP compatibility).

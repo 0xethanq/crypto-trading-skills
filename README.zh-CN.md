@@ -2,11 +2,11 @@
 
 # TradeSkill | 加密货币交易所 AI Agent 技能仓库
 
-**收录 16 大主流交易所与 DEX · 103 个可直装技能包 + 164 个技能全量索引**
+**收录 16 大主流交易所与 DEX · 110 个可直装技能包 + 164 个技能全量索引**
 
 [English](README.md) · **简体中文** · [中文站点目录](https://tradeskill.si/) · [来源与 Commit 锁定](SOURCES.md) · AstraQuant 实盘: [三站导航](https://astraquant.top/) · [OKX](https://okx.astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
 
-[![Agent Skills](https://img.shields.io/badge/Agent_Skills-103_可直装-10b981?style=flat-square)](catalog.json)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-110_可直装-10b981?style=flat-square)](catalog.json)
 [![Exchanges & DEXs](https://img.shields.io/badge/覆盖平台-16_家-3b82f6?style=flat-square)](https://tradeskill.si/)
 [![Clients](https://img.shields.io/badge/适配客户端-Claude_Code_%7C_Cursor_%7C_Codex_%7C_Windsurf-111827?style=flat-square)](#快速开始)
 [![Website](https://img.shields.io/badge/官方网站-tradeskill.si-f59e0b?style=flat-square)](https://tradeskill.si/)
@@ -20,7 +20,7 @@
 **TradeSkill** 为加密货币交易场景打造统一的 AI Agent 技能分发仓库，兼容 **Claude Code**、**Cursor**、**Codex CLI**、**Windsurf**、**OpenCode** 与 **Google Antigravity**。
 
 - **内置免密跨所资金费率扫描器**：旗舰总技能 `tradeskill` 自带零依赖 `skills/tradeskill/scripts/funding_scanner.py`，无需 API Key 即可一键对齐 **Hyperliquid（1h）与 OKX / Gate / Bitget / Binance / Bybit（8h）** 的等效资金费率、年化 APR 与标记价基差。
-- **上游 Commit 锁定与许可完整**：仓库内 102 个交易所与 DEX 技能均保留原仓库 MIT / Apache-2.0 `LICENSE`、完整 `SKILL.md` 及 `references/` 文档，外加旗舰路由与扫描总技能 `tradeskill`。
+- **上游 Commit 锁定与许可完整**：仓库内 108 个交易所与 DEX 技能均保留原仓库 MIT / Apache-2.0 `LICENSE`、完整 `SKILL.md` 及 `references/` 文档，外加旗舰路由与扫描总技能 `tradeskill`。
 - **本地凭证零托管**：所有 API Key、Secret 与钱包/API Wallet 私钥均仅在你本地官方文档对应的官方 CLI/SDK 中运行。
 - **多种安装通道**：原生兼容 `npx skills add`、Claude Code `/plugin marketplace add`、Cursor 插件市场以及带 SHA-256 校验的一键安装脚本。
 
@@ -31,7 +31,7 @@
 ### 1. 通用 Skills CLI 安装（推荐，兼容主流 Agent）
 
 ```sh
-# 浏览并选择要安装的技能（共 103 个可直装技能）
+# 浏览并选择要安装的技能（共 110 个可直装技能）
 npx skills add 0xethanq/crypto-trading-skills
 
 # 按名称直装单个技能
@@ -102,9 +102,9 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 
 | 平台 | 类型 | 收录与分发方式 | 开源许可 | 相关入口 |
 |---|---|---|---|---|
-| **OKX** (`okx`) | CEX | **13** 直装 + 5 官方源 | MIT | [平台专页](https://tradeskill.si/exchanges/okx.html) · [上游仓库](https://github.com/okx/agent-skills) |
+| **OKX** (`okx`) | CEX | **18** 个直装 | MIT | [平台专页](https://tradeskill.si/exchanges/okx.html) · [上游仓库](https://github.com/okx/agent-skills) |
 | **Gate** (`gate`) | CEX | 仅官方源（20 个） | 未找到明确的再分发许可 | [平台专页](https://tradeskill.si/exchanges/gate.html) · [上游仓库](https://github.com/gate/gate-skills) |
-| **Binance** (`binance`) | CEX | **3** 直装 + 18 官方源 | CEX 交易技能目录为 MIT；Web3 子目录按上游仓库说明使用 | [平台专页](https://tradeskill.si/exchanges/binance.html) · [上游仓库](https://github.com/binance/binance-skills-hub) |
+| **Binance** (`binance`) | CEX | **4** 直装 + 17 官方源 | CEX 交易技能目录为 MIT；Web3 子目录按上游仓库说明使用 | [平台专页](https://tradeskill.si/exchanges/binance.html) · [上游仓库](https://github.com/binance/binance-skills-hub) |
 | **Bybit** (`bybit`) | CEX | **1** 直装 + 1 官方源 | 基础交易技能 MIT | [平台专页](https://tradeskill.si/exchanges/bybit.html) · [上游仓库](https://github.com/bybit-exchange/skills) |
 | **Bitget** (`bitget`) | CEX | **2** 个直装 | MIT | [平台专页](https://tradeskill.si/exchanges/bitget.html) · [上游仓库](https://github.com/Bitget-AI/agent-skill) |
 | **Coinbase** (`coinbase`) | CEX | **3** 直装 + 1 官方源 | MIT | [平台专页](https://tradeskill.si/exchanges/coinbase.html) · [上游仓库](https://github.com/coinbase/agents) |
@@ -121,13 +121,14 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 
 ---
 
-## 可直装技能目录（共 103 个）
+## 可直装技能目录（共 110 个）
 
 展开任意交易所即可直接查看仓库内的 `SKILL.md`，或跳转至 [tradeskill.si](https://tradeskill.si/) 查看在线文件预览与一键提问提示词：
 
 - [`tradeskill`](skills/tradeskill/SKILL.md) — 免密跨所永续资金费率与价差扫描器（Hyperliquid / OKX / Gate / Bitget / Binance / Bybit），并支持探索、校验与安装覆盖 16 家主流交易所与 DEX 的 164 个 AI 交易技能。（[站点首页](https://tradeskill.si/)）
+- [`astraquant-ops`](skills/astraquant-ops/SKILL.md) — 通过只读与 superadmin 门禁接口查询自托管 AstraQuant 节点的健康状态、策略广场、实时持仓、新闻事件簇与 Trace/回测。（[AstraQuant 三站导航](https://astraquant.top/)）
 <details>
-<summary><strong>欧易 OKX（<code>okx</code>）— 13 个可直装技能 · 插件包 <code>okx-skills</code></strong></summary>
+<summary><strong>欧易 OKX（<code>okx</code>）— 18 个可直装技能 · 插件包 <code>okx-skills</code></strong></summary>
 
 | 技能目录（含 `npx --skill` 名称） | 版本 | 说明 | 详情页 |
 |---|---|---|---|
@@ -144,17 +145,23 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 | [`okx-defi`](skills/okx-defi/SKILL.md) | `4.6.12` | OKX Onchain DeFi 聚合管理：发现与管理 OKX 聚合的多链 DeFi 质押、借贷、流动性池及 APY / TVL 历史收益与持仓。 | [TradeSkill](https://tradeskill.si/skills/okx-defi.html) |
 | [`okx-dapp-discovery`](skills/okx-dapp-discovery/SKILL.md) | `latest` | OKX 链上 DApp 路由发现：检索并路由多链第三方 DApp 能力（Aave、Hyperliquid、Polymarket、pump.fun 等），不包含签名广播。 | [TradeSkill](https://tradeskill.si/skills/okx-dapp-discovery.html) |
 | [`okx-mcp-services`](skills/okx-mcp-services/SKILL.md) | `4.6.12` | OKX Onchain MCP 情报服务：通过钱包凭据调用 NewsLiquid / 6551 MCP 情报与推特加密资讯数据源，辅助链上研究。 | [TradeSkill](https://tradeskill.si/skills/okx-mcp-services.html) |
+| [`okx-dex-market`](skills/okx-dex-market/SKILL.md) | `4.6.12` | OKX DEX 链上行情与信号：只读查询多链 DEX 代币搜索、流动性池、持仓分布、风险检测、K 线、聪明钱信号与扫链（Trenches）。 | [TradeSkill](https://tradeskill.si/skills/okx-dex-market.html) |
+| [`okx-agentic-wallet`](skills/okx-agentic-wallet/SKILL.md) | `4.6.12` | OKX OnchainOS 智能钱包：管理 OKX OnchainOS 多链钱包账户与余额，支持转账、跨链桥接、Swap 兑换及交易历史追踪。 | [TradeSkill](https://tradeskill.si/skills/okx-agentic-wallet.html) |
+| [`okx-agent-payments-protocol`](skills/okx-agent-payments-protocol/SKILL.md) | `4.6.12` | OKX Agent 支付协议 (x402/APP)：处理 AI Agent 间的 x402、MPP 付费接口、a2a-pay 支付链接以及按次/周期计费结算流程。 | [TradeSkill](https://tradeskill.si/skills/okx-agent-payments-protocol.html) |
+| [`okx-ai`](skills/okx-ai/SKILL.md) | `4.6.12` | OKX.AI Agent 市场协作：在 OKX.AI 上注册与管理 Agent 身份，发现、发布或购买 Agent 任务服务并完成链上签名确认。 | [TradeSkill](https://tradeskill.si/skills/okx-onchain-ai.html) |
+| [`okx-guide`](skills/okx-guide/SKILL.md) | `4.6.12` | OKX OnchainOS 安装与引导：安装、升级和配置 OKX OnchainOS 环境与角色路由指南，帮助开发者快速上手链上工具链。 | [TradeSkill](https://tradeskill.si/skills/okx-onchain-guide.html) |
 
 </details>
 
 <details>
-<summary><strong>币安 Binance（<code>binance</code>）— 3 个可直装技能 · 插件包 <code>binance-skills</code></strong></summary>
+<summary><strong>币安 Binance（<code>binance</code>）— 4 个可直装技能 · 插件包 <code>binance-skills</code></strong></summary>
 
 | 技能目录（含 `npx --skill` 名称） | 版本 | 说明 | 详情页 |
 |---|---|---|---|
 | [`binance`](skills/binance/SKILL.md) | `2.1.0` | 币安 CEX 交易：通过 binance-cli 做现货、U 本位合约和闪兑。不是 Binance Wallet 或 Binance.US。 | [TradeSkill](https://tradeskill.si/skills/binance.html) |
 | [`binance-p2p`](skills/binance-p2p/SKILL.md) (`--skill p2p`) | `1.1.0` | 币安 C2C / P2P 交易：查询 P2P 买卖挂单报价、支付方式、历史订单、申诉进度与商家广告管理。 | [TradeSkill](https://tradeskill.si/skills/binance-p2p.html) |
 | [`binance-onchain-pay`](skills/binance-onchain-pay/SKILL.md) (`--skill onchain-pay-open-api`) | `0.1.2` | 币安法币买币直提：法币入金实时报价、支付方式查询与预下单直提外部链上钱包。 | [TradeSkill](https://tradeskill.si/skills/binance-onchain-pay.html) |
+| [`binance-fiat`](skills/binance-fiat/SKILL.md) (`--skill fiat`) | `1.1.0` | 币安法币通道查询：查询支持法币出入金的国家、币种、支付通道限额、汇率及历史法币订单。 | [TradeSkill](https://tradeskill.si/skills/binance-fiat.html) |
 
 </details>
 
@@ -333,13 +340,12 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 </details>
 
 
-### 仅官方源安装技能（62 个）
+### 仅官方源安装技能（56 个）
 
 对于未提供可再分发许可或依赖上游 CLI 生成器（如 Gate、Binance Web3、BingX、BitMart）的技能，仓库索引指向其官方上游源与安装指南：
 
-- **欧易 OKX**（5 个）：使用 OKX OnchainOS / Trade CLI 安装 — [OKX 专区](https://tradeskill.si/exchanges/okx.html) · [官方仓库](https://github.com/okx/agent-skills)
 - **Gate**（20 个）：使用 Gate CLI / MCP 官方生成器安装 — [Gate 专区](https://tradeskill.si/exchanges/gate.html) · [官方仓库](https://github.com/gate/gate-skills)
-- **币安 Binance**（18 个）：从 binance/binance-skills-hub 安装 — [Binance 专区](https://tradeskill.si/exchanges/binance.html) · [官方仓库](https://github.com/binance/binance-skills-hub)
+- **币安 Binance**（17 个）：从 binance/binance-skills-hub 安装 — [Binance 专区](https://tradeskill.si/exchanges/binance.html) · [官方仓库](https://github.com/binance/binance-skills-hub)
 - **Bybit**（1 个）：从 bybit-exchange/trading-cli 安装 — [Bybit 专区](https://tradeskill.si/exchanges/bybit.html) · [官方仓库](https://github.com/bybit-exchange/skills)
 - **Coinbase**（1 个）：coinbase/agents 总入口路由 — [Coinbase 专区](https://tradeskill.si/exchanges/coinbase.html) · [官方仓库](https://github.com/coinbase/agents)
 - **BingX**（14 个）：从 BingX-API/api-ai-skills 安装 — [BingX 专区](https://tradeskill.si/exchanges/bingx.html) · [官方仓库](https://github.com/BingX-API/api-ai-skills)
@@ -398,5 +404,5 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 
 1. **凭证仅留存在本地**：TradeSkill 不托管也不经过任何交易所 API Key、Passphrase 或钱包/API Wallet 私钥。
 2. **先行情/模拟盘，后实盘**：建议优先运行免密行情技能（如 `hyperliquid-market-data`、`okx-cex-market`、`kraken-market-intel`、`htx-market-overview`）或交易所内置模拟盘/Testnet 验证工作流。
-3. **OKX AI Builder 订单归因透明披露**：仅 `skills/okx-cex-trade` 与 `skills/okx-cex-bot` 按照 [OKX AI Builder 接入规范](https://www.okx.com/zh-hans/help/ai-builder-program-integration-guide) 保留 `--aiBuilderCode` 订单归因参数（[OKX 官方原仓地址](https://github.com/okx/agent-skills)）；其余 100 个可直装技能均保留上游 MIT / Apache-2.0 许可证与原版命令（Hyperliquid 跨目录相对文档链接已规范化为锁定 Commit 直链）。
-4. **自动 CI 校验**：每次推送都会触发 [`.github/workflows/validate.yml`](.github/workflows/validate.yml)，自动校验全部 103 个技能的 `SKILL.md` Frontmatter、许可证文件、插件清单完整性与资金费率扫描器离线自测。
+3. **OKX AI Builder 订单归因透明披露**：仅 `skills/okx-cex-trade` 与 `skills/okx-cex-bot` 按照 [OKX AI Builder 接入规范](https://www.okx.com/zh-hans/help/ai-builder-program-integration-guide) 保留 `--aiBuilderCode` 订单归因参数（[OKX 官方原仓地址](https://github.com/okx/agent-skills)）；其余 106 个可直装技能均保留上游 MIT / Apache-2.0 许可证与原版命令（Hyperliquid 跨目录相对文档链接已规范化为锁定 Commit 直链）。
+4. **自动 CI 校验**：每次推送都会触发 [`.github/workflows/validate.yml`](.github/workflows/validate.yml)，自动校验全部 110 个技能的 `SKILL.md` Frontmatter、许可证文件、插件清单完整性与资金费率扫描器离线自测。

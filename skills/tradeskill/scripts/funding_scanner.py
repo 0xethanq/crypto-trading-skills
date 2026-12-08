@@ -12,6 +12,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
+import math
 import re
 import sys
 import time
@@ -20,27 +21,76 @@ import urllib.request
 
 USER_AGENT = 'TradeSkill-FundingScanner/1.0'
 ALL_VENUES = ('hyperliquid', 'okx', 'gate', 'bitget', 'binance', 'bybit')
+OKX_HOSTS = ('https://www.okx.com', 'https://aws.okx.com')
+RETRYABLE_HTTP_STATUS = frozenset({429, 500, 502, 503, 504})
+HTTP_MAX_RETRIES = 2
 HOURS_PER_YEAR = 24.0 * 365.0
 
 
-def _http_json(url: str, *, data: dict | None = None, timeout: float = 10.0) -> object:
-    """Perform an unsigned GET or JSON POST request and decode the JSON body."""
+def _parse_retry_after(headers: object, attempt: int) -> float:
+    """Parse numeric Retry-After header clamped to [0, 5]s, else exponential backoff."""
+    default = 0.25 * (2 ** attempt)
+    if headers is None:
+        return default
+    try:
+        raw = headers.get('Retry-After') if hasattr(headers, 'get') else None
+        if raw is None:
+            return default
+        return max(0.0, min(5.0, float(str(raw).strip())))
+    except (TypeError, ValueError):
+        return default
+
+
+def _retry_sleep(delay: float) -> None:
+    """Sleep between transient HTTP retries when delay > 0."""
+    if delay > 0:
+        time.sleep(delay)
+
+
+def _http_json(
+    url: str,
+    *,
+    data: dict | None = None,
+    timeout: float = 10.0,
+    retries: int = HTTP_MAX_RETRIES,
+) -> object:
+    """Perform an unsigned GET or JSON POST request with bounded retry on 429/5xx and network errors."""
     headers = {'User-Agent': USER_AGENT, 'Accept': 'application/json'}
     body = None
     if data is not None:
         headers['Content-Type'] = 'application/json'
         body = json.dumps(data).encode('utf-8')
-    req = urllib.request.Request(url, data=body, headers=headers, method='POST' if body is not None else 'GET')
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode('utf-8'))
+    method = 'POST' if body is not None else 'GET'
+    attempts = max(1, int(retries) + 1)
+    last_err: Exception | None = None
+    for attempt in range(attempts):
+        req = urllib.request.Request(url, data=body, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode('utf-8'))
+        except urllib.error.HTTPError as exc:
+            if exc.code in RETRYABLE_HTTP_STATUS and attempt + 1 < attempts:
+                last_err = exc
+                _retry_sleep(_parse_retry_after(getattr(exc, 'headers', None), attempt))
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            if attempt + 1 < attempts:
+                last_err = exc
+                _retry_sleep(0.25 * (2 ** attempt))
+                continue
+            raise
+    assert last_err is not None
+    raise last_err
 
 
 def _to_float(val: object, default: float = 0.0) -> float:
-    """Safely convert numeric API fields (including empty strings/None) to float."""
+    """Safely convert numeric API fields (including NaN/Inf/empty/None) to finite float."""
     if val is None or val == '':
         return default
     try:
-        return float(val)
+        num = float(val)
+        return num if math.isfinite(num) else default
     except (TypeError, ValueError):
         return default
 
@@ -117,11 +167,28 @@ def fetch_hyperliquid(timeout: float = 10.0) -> list[dict]:
     return rows
 
 
+def _okx_get_json(path: str, timeout: float) -> dict:
+    """Fetch an OKX public GET endpoint with failover from www.okx.com to aws.okx.com."""
+    last_err: Exception | None = None
+    for host in OKX_HOSTS:
+        try:
+            payload = _http_json(f'{host}{path}', timeout=timeout, retries=1)
+            return payload if isinstance(payload, dict) else {}
+        except urllib.error.HTTPError as exc:
+            if exc.code not in RETRYABLE_HTTP_STATUS:
+                raise
+            last_err = exc
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_err = exc
+    assert last_err is not None
+    raise last_err
+
+
 def fetch_okx(timeout: float = 10.0) -> list[dict]:
     """Fetch OKX USDT-SWAP funding rates, mark prices, and 24h USD notional volumes."""
-    funding_res = _http_json('https://www.okx.com/api/v5/public/funding-rate?instId=ANY', timeout=timeout)
-    ticker_res = _http_json('https://www.okx.com/api/v5/market/tickers?instType=SWAP', timeout=timeout)
-    mark_res = _http_json('https://www.okx.com/api/v5/public/mark-price?instType=SWAP', timeout=timeout)
+    funding_res = _okx_get_json('/api/v5/public/funding-rate?instId=ANY', timeout=timeout)
+    ticker_res = _okx_get_json('/api/v5/market/tickers?instType=SWAP', timeout=timeout)
+    mark_res = _okx_get_json('/api/v5/public/mark-price?instType=SWAP', timeout=timeout)
 
     tickers = {
         r['instId']: r
@@ -488,6 +555,76 @@ def run_self_test() -> None:
     assert 'Cross-Exchange Perpetual Funding' in md and 'BTC' in md
     payload = json.dumps({'generatedAt': '2026-11-27T00:00:00Z', 'opportunities': opps_sym, 'matrix': matrix_sym})
     assert '"spreadAprPct": 13.14' in payload
+
+    assert _to_float('nan') == 0.0
+    assert _to_float('inf') == 0.0
+    assert _to_float('-inf', -1.0) == -1.0
+    assert _to_float('42.5') == 42.5
+
+    import io
+    from unittest import mock
+
+    class _BytesResp:
+        def __init__(self, obj: object) -> None:
+            self._data = json.dumps(obj).encode('utf-8')
+
+        def read(self) -> bytes:
+            return self._data
+
+        def __enter__(self) -> '_BytesResp':
+            return self
+
+        def __exit__(self, *args: object) -> bool:
+            return False
+
+    retry_urls: list[str] = []
+    retry_sleeps: list[float] = []
+
+    def _fake_retry_urlopen(req: urllib.request.Request, timeout: float = 10.0) -> _BytesResp:
+        retry_urls.append(req.full_url)
+        if len(retry_urls) == 1:
+            raise urllib.error.HTTPError(req.full_url, 429, 'Too Many Requests', {'Retry-After': '99'}, io.BytesIO(b''))
+        return _BytesResp({'ok': True})
+
+    self_mod = sys.modules[__name__]
+
+    with mock.patch.object(urllib.request, 'urlopen', side_effect=_fake_retry_urlopen), \
+         mock.patch.object(self_mod, '_retry_sleep', side_effect=lambda d: retry_sleeps.append(d)):
+        out = _http_json('https://example.invalid/ping')
+        assert out == {'ok': True}
+        assert len(retry_urls) == 2 and retry_sleeps == [5.0]
+
+    bad_urls: list[str] = []
+
+    def _fake_400(req: urllib.request.Request, timeout: float = 10.0) -> _BytesResp:
+        bad_urls.append(req.full_url)
+        raise urllib.error.HTTPError(req.full_url, 400, 'Bad Request', {}, io.BytesIO(b''))
+
+    with mock.patch.object(urllib.request, 'urlopen', side_effect=_fake_400), \
+         mock.patch.object(self_mod, '_retry_sleep', side_effect=AssertionError('400 must not sleep')):
+        try:
+            _http_json('https://example.invalid/bad')
+            raise AssertionError('expected HTTP 400')
+        except urllib.error.HTTPError as exc:
+            assert exc.code == 400 and len(bad_urls) == 1
+
+    failover_urls: list[str] = []
+
+    def _fake_okx(url: str, *, data: dict | None = None, timeout: float = 10.0, retries: int = 1) -> dict:
+        failover_urls.append(url)
+        if url.startswith('https://www.okx.com'):
+            raise urllib.error.URLError('primary edge down')
+        if 'funding-rate' in url:
+            return {'data': [{'instId': 'BTC-USDT-SWAP', 'fundingRate': '0.0001', 'fundingTime': '1700000000000', 'nextFundingTime': '1700028800000'}]}
+        if 'tickers' in url:
+            return {'data': [{'instId': 'BTC-USDT-SWAP', 'last': '95000', 'volCcy24h': '1000'}]}
+        return {'data': [{'instId': 'BTC-USDT-SWAP', 'markPx': '95010'}]}
+
+    with mock.patch.object(self_mod, '_http_json', side_effect=_fake_okx):
+        okx_rows = fetch_okx(timeout=5.0)
+        assert len(okx_rows) == 1 and okx_rows[0]['symbol'] == 'BTC' and okx_rows[0]['mark_px'] == 95010.0
+        assert any(u.startswith('https://aws.okx.com') for u in failover_urls)
+
     print('funding_scanner.py self-test passed.')
 
 

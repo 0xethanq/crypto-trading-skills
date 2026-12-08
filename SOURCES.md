@@ -4,9 +4,9 @@ All bundled skills in this repository are extracted from pinned upstream Git com
 
 | Platform | Bundled / Official-Only | Upstream License | Pinned Commit | Upstream Repository |
 |---|---|---|---|---|
-| **OKX** (`okx`) | 13 / 5 | MIT | `3cff92b6a5` | [https://github.com/okx/agent-skills](https://github.com/okx/agent-skills) |
+| **OKX** (`okx`) | 18 / 0 | MIT | `3cff92b6a5` | [https://github.com/okx/agent-skills](https://github.com/okx/agent-skills) |
 | **Gate** (`gate`) | 0 / 20 | No explicit redistribution license | `b96c34099f` | [https://github.com/gate/gate-skills](https://github.com/gate/gate-skills) |
-| **Binance** (`binance`) | 3 / 18 | MIT for CEX skills; follow upstream Web3 docs | `7d1b1f78d5` | [https://github.com/binance/binance-skills-hub](https://github.com/binance/binance-skills-hub) |
+| **Binance** (`binance`) | 4 / 17 | MIT for CEX skills; follow upstream Web3 docs | `7d1b1f78d5` | [https://github.com/binance/binance-skills-hub](https://github.com/binance/binance-skills-hub) |
 | **Bybit** (`bybit`) | 1 / 1 | MIT (Base Trading Skill) | `dc98490ad4` | [https://github.com/bybit-exchange/skills](https://github.com/bybit-exchange/skills) |
 | **Bitget** (`bitget`) | 2 / 0 | MIT | `55747b8a33` | [https://github.com/Bitget-AI/agent-skill](https://github.com/Bitget-AI/agent-skill) |
 | **Coinbase** (`coinbase`) | 3 / 1 | MIT | `6076c3e267` | [https://github.com/coinbase/agents](https://github.com/coinbase/agents) |
@@ -23,7 +23,7 @@ All bundled skills in this repository are extracted from pinned upstream Git com
 
 ## Redistribution & Attribution Notes
 
-- **102 bundled exchange & DEX skills**: Extracted cleanly with their original `LICENSE` / `LICENSE.md` files preserved inside each `skills/<skill-name>/` directory (cross-parent `../../docs/` links in Hyperliquid skills are normalized to pinned upstream GitHub commit URLs for standalone extraction).
-- **62 official-upstream-only skills**: Gate, Binance Web3, BingX, BitMart, and selected router/CLI targets are indexed in `catalog.json` (`officialOnlySkills`) and linked back to official repositories instead of mirrored here.
+- **108 bundled exchange & DEX skills**: Extracted cleanly with their original `LICENSE` / `LICENSE.md` files preserved inside each `skills/<skill-name>/` directory (cross-parent `../../docs/` links in Hyperliquid skills are normalized to pinned upstream GitHub commit URLs for standalone extraction).
+- **56 official-upstream-only skills**: Gate, Binance Web3, BingX, BitMart, and selected router/CLI targets are indexed in `catalog.json` (`officialOnlySkills`) and linked back to official repositories instead of mirrored here.
 - **OKX AI Builder Attribution**: `skills/okx-cex-trade` and `skills/okx-cex-bot` retain TradeSkill's local `--aiBuilderCode` CLI tag configuration as disclosed in `skills/okx-cex-trade/references/attribution.md` and `skills/okx-cex-bot/references/attribution.md`.
 - **Flagship Router & Funding Scanner (`skills/tradeskill`)**: Ships TradeSkill's zero-dependency stdlib script `scripts/funding_scanner.py` using public keyless exchange endpoints only.

@@ -12,6 +12,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $DefaultOrigin = "https://tradeskill.si"
 
 function Show-Usage {
@@ -55,6 +56,10 @@ if (-not $Origin) {
     exit 2
 }
 $Origin = $Origin.TrimEnd('/')
+if ($Origin -notmatch '^https?://') {
+    Write-Error "Invalid origin URL (expected http:// or https://): $Origin"
+    exit 2
+}
 
 if (-not $List -and $CleanTargets.Count -eq 0) {
     Show-Usage
@@ -74,10 +79,10 @@ function Resolve-ClientDir([string]$Name) {
 
 if ($Dir) {
     $Dest = $Dir
-} elseif ($env:SKILLS_DIR) {
-    $Dest = $env:SKILLS_DIR
 } elseif ($Client) {
     $Dest = Resolve-ClientDir $Client
+} elseif ($env:SKILLS_DIR) {
+    $Dest = $env:SKILLS_DIR
 } else {
     $Candidates = @(
         (Join-Path $HOME '.claude\skills'),
@@ -90,7 +95,7 @@ if ($Dir) {
     if (-not $Dest) { $Dest = $Candidates[0] }
 }
 
-$Catalog = Invoke-RestMethod -Uri "$Origin/catalog.json" -UseBasicParsing
+$Catalog = Invoke-RestMethod -Uri "$Origin/catalog.json" -TimeoutSec 60 -UseBasicParsing
 
 if ($List) {
     Write-Host "Platforms:"
@@ -117,6 +122,9 @@ $PlatformMap = @{}
 foreach ($p in $Catalog.platforms) { $PlatformMap[$p.id] = $p }
 $SkillMap = @{}
 foreach ($s in $Catalog.skills) { $SkillMap[$s.id] = $s }
+if ($Catalog.companionSkills) {
+    foreach ($s in $Catalog.companionSkills) { $SkillMap[$s.id] = $s }
+}
 
 $Selected = New-Object System.Collections.Generic.List[object]
 $Seen = @{}
@@ -164,38 +172,116 @@ foreach ($t in $CleanTargets) {
 
 if ($Selected.Count -eq 0) { exit 1 }
 
-New-Item -ItemType Directory -Force -Path $Dest | Out-Null
-$Tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("skillhub-" + [System.Guid]::NewGuid().ToString("N"))
-New-Item -ItemType Directory -Force -Path $Tmp | Out-Null
+function Test-SafeComponent([string]$Name) {
+    return $Name -and $Name -notmatch '[\\:*?"<>|\x00-\x1f]|[ .]$' -and
+        $Name -notmatch '^(CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|COM[1-9\u00b9\u00b2\u00b3]|LPT[1-9\u00b9\u00b2\u00b3]) *(\.|$)'
+}
+
+foreach ($s in $Selected) {
+    if ($s.installDir -isnot [string] -or $s.installDir -cnotmatch '\A[a-z0-9][a-z0-9_-]*\z' -or
+        -not (Test-SafeComponent $s.installDir) -or
+        $s.zip -isnot [string] -or $s.zip -cnotmatch '\Adownloads/[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*\.zip\z' -or
+        $s.sha256 -isnot [string] -or $s.sha256 -notmatch '\A[0-9a-f]{64}\z') {
+        throw "Invalid package metadata. Refusing to install."
+    }
+}
+
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$Dest = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Dest)
+[System.IO.Directory]::CreateDirectory($Dest) | Out-Null
+$Tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("skillhub-" + [Guid]::NewGuid().ToString("N"))
+[System.IO.Directory]::CreateDirectory($Tmp) | Out-Null
 
 try {
     $Count = 0
     foreach ($s in $Selected) {
         $ZipPath = Join-Path $Tmp "pkg.zip"
-        $UnpackDir = Join-Path $Tmp "unpack"
-        if (Test-Path $UnpackDir) { Remove-Item -Recurse -Force $UnpackDir }
+        Invoke-WebRequest -Uri "$Origin/$($s.zip)" -OutFile $ZipPath -TimeoutSec 60 -UseBasicParsing
+        $Hash = [System.Security.Cryptography.SHA256]::Create()
+        try {
+            $Stream = [System.IO.File]::OpenRead($ZipPath)
+            try {
+                $Digest = [BitConverter]::ToString($Hash.ComputeHash($Stream)).Replace("-", "")
+            } finally {
+                $Stream.Dispose()
+            }
+        } finally {
+            $Hash.Dispose()
+        }
+        if ($Digest -ne $s.sha256) {
+            throw "Checksum mismatch for $($s.installDir). Refusing to install."
+        }
 
-        Invoke-WebRequest -Uri "$Origin/$($s.zip)" -OutFile $ZipPath -UseBasicParsing
-        if ($s.sha256) {
-            $Got = (Get-FileHash -Path $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
-            if ($Got -ne $s.sha256.ToLowerInvariant()) {
-                throw "Checksum mismatch for $($s.id). Refusing to install."
+        $TargetDir = Join-Path $Dest $s.installDir
+        $Stage = Join-Path $Dest (".skillhub-" + [Guid]::NewGuid().ToString("N"))
+        $Source = Join-Path $Stage "new"
+        $Previous = Join-Path $Stage "previous"
+        [System.IO.Directory]::CreateDirectory($Source) | Out-Null
+        try {
+            $Archive = [System.IO.Compression.ZipFile]::OpenRead($ZipPath)
+            try {
+                foreach ($Entry in $Archive.Entries) {
+                    $Name = $Entry.FullName
+                    $IsDirectory = $Name.EndsWith('/')
+                    if ($IsDirectory) { $Name = $Name.Substring(0, $Name.Length - 1) }
+                    $Parts = $Name.Split('/')
+                    $Kind = ($Entry.ExternalAttributes -shr 16) -band 0xf000
+                    $ExpectedKind = if ($IsDirectory) { 0x4000 } else { 0x8000 }
+                    if ($Parts[0] -cne $s.installDir -or ($Parts.Length -eq 1 -and -not $IsDirectory) -or
+                        $Kind -notin (0, $ExpectedKind) -or ($Entry.ExternalAttributes -band 0x400)) {
+                        throw "Invalid archive entry for $($s.installDir). Refusing to install."
+                    }
+                    $Path = $Source
+                    for ($Index = 1; $Index -lt $Parts.Length; $Index++) {
+                        $Part = $Parts[$Index]
+                        if (-not (Test-SafeComponent $Part)) {
+                            throw "Invalid archive entry for $($s.installDir). Refusing to install."
+                        }
+                        $Path = Join-Path $Path $Part
+                    }
+                    if ($IsDirectory) {
+                        [System.IO.Directory]::CreateDirectory($Path) | Out-Null
+                    } else {
+                        [System.IO.Directory]::CreateDirectory([System.IO.Path]::GetDirectoryName($Path)) | Out-Null
+                        [System.IO.Compression.ZipFileExtensions]::ExtractToFile($Entry, $Path, $false)
+                    }
+                }
+            } finally {
+                $Archive.Dispose()
+            }
+            if (-not [System.IO.File]::Exists((Join-Path $Source "SKILL.md"))) {
+                throw "Missing SKILL.md for $($s.installDir). Refusing to install."
+            }
+
+            $Existing = Get-Item -LiteralPath $TargetDir -Force -ErrorAction SilentlyContinue
+            if ($Existing) {
+                if (-not $Existing.PSIsContainer -or ($Existing.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                    throw "Invalid installation target for $($s.installDir)."
+                }
+                [System.IO.Directory]::Move($TargetDir, $Previous)
+            }
+            try {
+                [System.IO.Directory]::Move($Source, $TargetDir)
+            } catch {
+                if ([System.IO.Directory]::Exists($Previous)) {
+                    [System.IO.Directory]::Move($Previous, $TargetDir)
+                }
+                throw
+            }
+            if ([System.IO.Directory]::Exists($Previous)) {
+                [System.IO.Directory]::Delete($Previous, $true)
+            }
+        } finally {
+            # Preserve the old install if both publication and rollback fail.
+            if (-not [System.IO.Directory]::Exists($Previous)) {
+                [System.IO.Directory]::Delete($Stage, $true)
             }
         }
-
-        Expand-Archive -Path $ZipPath -DestinationPath $UnpackDir -Force
-        $SrcDir = Join-Path $UnpackDir $s.installDir
-        if (-not (Test-Path $SrcDir)) {
-            throw "Unexpected archive layout for $($s.id)."
-        }
-        $TargetDir = Join-Path $Dest $s.installDir
-        if (Test-Path $TargetDir) { Remove-Item -Recurse -Force $TargetDir }
-        Copy-Item -Recurse -Force -Path $SrcDir -Destination $TargetDir
         Write-Host "Installed $($s.installDir) -> $TargetDir"
         $Count++
     }
     Write-Host "Done: $Count skill(s) installed in $Dest"
     Write-Host "Next: read SKILL.md inside each installed folder, then configure the tool it requires."
 } finally {
-    if (Test-Path $Tmp) { Remove-Item -Recurse -Force $Tmp }
+    [System.IO.Directory]::Delete($Tmp, $true)
 }

@@ -6,7 +6,7 @@
     "url": "https://tradeskill.si"
   },
   "metadata": {
-    "description": "103 AI Agent skills for crypto trading across 16 exchanges & DEXs — powered by TradeSkill (tradeskill.si)",
+    "description": "110 AI Agent skills for crypto trading across 16 exchanges & DEXs — powered by TradeSkill (tradeskill.si)",
     "version": "1.0.0"
   },
   "plugins": [
@@ -16,9 +16,10 @@
       "strict": false,
       "version": "1.0.0",
       "category": "trading",
-      "description": "Flagship TradeSkill router & keyless cross-exchange funding-rate scanner covering 164 crypto trading skills across 16 exchanges & DEXs.",
+      "description": "Flagship TradeSkill router, keyless cross-exchange funding-rate scanner, and AstraQuant ops companion covering 164 crypto trading skills across 16 exchanges & DEXs.",
       "skills": [
-        "./skills/tradeskill"
+        "./skills/tradeskill",
+        "./skills/astraquant-ops"
       ]
     },
     {
@@ -27,7 +28,7 @@
       "strict": false,
       "version": "1.0.0",
       "category": "trading",
-      "description": "OKX CEX spot/perp/options, bots, Earn, and OnchainOS DeFi/DApp/MCP skills (13 bundled)",
+      "description": "OKX CEX spot/perp/options, bots, Earn, and OnchainOS DeFi/DEX/Wallet/Payment/AI/DApp/MCP skills (18 bundled)",
       "skills": [
         "./skills/okx-cex-trade",
         "./skills/okx-cex-bot",
@@ -41,7 +42,12 @@
         "./skills/earn-hunter",
         "./skills/okx-defi",
         "./skills/okx-dapp-discovery",
-        "./skills/okx-mcp-services"
+        "./skills/okx-mcp-services",
+        "./skills/okx-dex-market",
+        "./skills/okx-agentic-wallet",
+        "./skills/okx-agent-payments-protocol",
+        "./skills/okx-ai",
+        "./skills/okx-guide"
       ]
     },
     {
@@ -50,11 +56,12 @@
       "strict": false,
       "version": "1.0.0",
       "category": "trading",
-      "description": "Binance official CEX spot/USD-M futures, P2P, and Onchain Pay skills (3 bundled)",
+      "description": "Binance official CEX spot/USD-M futures, P2P, Fiat, and Onchain Pay skills (4 bundled)",
       "skills": [
         "./skills/binance",
         "./skills/binance-p2p",
-        "./skills/binance-onchain-pay"
+        "./skills/binance-onchain-pay",
+        "./skills/binance-fiat"
       ]
     },
     {
