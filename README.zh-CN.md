@@ -1,40 +1,40 @@
 <div align="center">
 
-# TradeSkill | 加密货币交易所 AI Agent 技能仓库
+# TradeSkill
 
-**收录 16 大主流交易所与 DEX · 110 个可直装技能包 + 164 个技能全量索引**
+**面向 AI 编程助手的加密货币交易技能仓库 — 110 个直装技能 · 164 个目录索引 · 16 家交易所与 DEX**
 
-[English](README.md) · **简体中文** · [中文站点目录](https://tradeskill.si/) · [来源与 Commit 锁定](SOURCES.md) · AstraQuant 实盘: [三站导航](https://astraquant.top/) · [OKX](https://okx.astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
+[English](README.md) · **简体中文** · [站点目录](https://tradeskill.si/) · [上游锁版清单](SOURCES.md) · AstraQuant: [门户](https://astraquant.top/) · [OKX](https://okx.astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
 
-[![Agent Skills](https://img.shields.io/badge/Agent_Skills-110_可直装-10b981?style=flat-square)](catalog.json)
-[![Exchanges & DEXs](https://img.shields.io/badge/覆盖平台-16_家-3b82f6?style=flat-square)](https://tradeskill.si/)
-[![Clients](https://img.shields.io/badge/适配客户端-Claude_Code_%7C_Cursor_%7C_Codex_%7C_Windsurf-111827?style=flat-square)](#快速开始)
-[![Website](https://img.shields.io/badge/官方网站-tradeskill.si-f59e0b?style=flat-square)](https://tradeskill.si/)
-[![AstraQuant](https://img.shields.io/badge/姊妹终端-AstraQuant_7x24-00E599?style=flat-square)](https://github.com/0xethanq/astra-quant-agent)
+[![Agent Skills](https://img.shields.io/badge/Skills-110_可直装-10b981?style=flat-square)](catalog.json)
+[![Exchanges & DEXs](https://img.shields.io/badge/平台-16_家-3b82f6?style=flat-square)](https://tradeskill.si/)
+[![Clients](https://img.shields.io/badge/客户端-Claude_Code_%7C_Cursor_%7C_Codex_%7C_Windsurf-111827?style=flat-square)](#快速开始)
+[![Website](https://img.shields.io/badge/站点-tradeskill.si-f59e0b?style=flat-square)](https://tradeskill.si/)
+[![AstraQuant](https://img.shields.io/badge/AstraQuant-v1.0.2_GA-FF5E2B?style=flat-square)](https://github.com/0xethanq/astra-quant-agent)
 [![License](https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-6366f1?style=flat-square)](LICENSE)
 
 </div>
 
 ---
 
-**TradeSkill** 为加密货币交易场景打造统一的 AI Agent 技能分发仓库，兼容 **Claude Code**、**Cursor**、**Codex CLI**、**Windsurf**、**OpenCode** 与 **Google Antigravity**。
+**TradeSkill** 是本地优先、可复现的加密货币交易所与 DEX 官方 `SKILL.md` 技能分发仓库，兼容 **Claude Code**、**Cursor**、**Codex CLI**、**Windsurf**、**OpenCode** 与 **Google Antigravity**。
 
-- **内置免密跨所资金费率扫描器**：旗舰总技能 `tradeskill` 自带零依赖 `skills/tradeskill/scripts/funding_scanner.py`，无需 API Key 即可一键对齐 **Hyperliquid（1h）与 OKX / Gate / Bitget / Binance / Bybit（8h）** 的等效资金费率、年化 APR 与标记价基差。
-- **上游 Commit 锁定与许可完整**：仓库内 108 个交易所与 DEX 技能均保留原仓库 MIT / Apache-2.0 `LICENSE`、完整 `SKILL.md` 及 `references/` 文档，外加旗舰路由与扫描总技能 `tradeskill`。
-- **本地凭证零托管**：所有 API Key、Secret 与钱包/API Wallet 私钥均仅在你本地官方文档对应的官方 CLI/SDK 中运行。
-- **多种安装通道**：原生兼容 `npx skills add`、Claude Code `/plugin marketplace add`、Cursor 插件市场以及带 SHA-256 校验的一键安装脚本。
+- **零托管凭证**：所有 API Key、Passphrase 与钱包私钥仅保存在本地官方 CLI/SDK 配置中。
+- **内置免密跨所资金费率扫描器**：总技能 `tradeskill` 自带零依赖 `skills/tradeskill/scripts/funding_scanner.py`，自动折算 **Hyperliquid（1h）与 OKX / Gate / Bitget / Binance / Bybit（8h）** 的等效资金费率、年化 APR 与标记价基差。
+- **上游 Commit 锁定**：仓内 108 个交易所与 DEX 技能完整保留上游 MIT / Apache-2.0 `LICENSE`、`SKILL.md` 及 `references/`。
+- **标准分发格式**：原生支持 `npx skills add`、Claude Code `/plugin marketplace add`、Cursor 插件与带 SHA-256 校验的安装脚本。
 
 ---
 
 ## 快速开始
 
-### 1. 通用 Skills CLI 安装（推荐，兼容主流 Agent）
+### 1. 通用 Skills CLI（`npx skills`）
 
 ```sh
-# 浏览并选择要安装的技能（共 110 个可直装技能）
+# 交互浏览全部 110 个直装技能
 npx skills add 0xethanq/crypto-trading-skills
 
-# 按名称直装单个技能
+# 按技能名直接安装
 npx skills add 0xethanq/crypto-trading-skills --skill tradeskill
 npx skills add 0xethanq/crypto-trading-skills --skill hyperliquid-market-data
 npx skills add 0xethanq/crypto-trading-skills --skill okx-cex-trade
@@ -42,29 +42,24 @@ npx skills add 0xethanq/crypto-trading-skills --skill kraken-market-intel
 npx skills add 0xethanq/crypto-trading-skills --skill swap-planner
 ```
 
-### 2. 免密跨所资金费率与价差套利扫描（`tradeskill` 内置）
-
-装好 `tradeskill` 后即可零依赖运行公开合约市场扫表，自动将 Hyperliquid（1h）与 CEX（8h）折算至统一口径：
+### 2. 免密跨所资金费率与基差扫描
 
 ```sh
-# 对比 BTC / ETH / SOL / HYPE 各所实时等效 8h 资金费率、年化 APR 与价差
+# 对比 BTC / ETH / SOL / HYPE 在 Hyperliquid (1h) 与主流 CEX (8h) 的等效费率与价差
 python3 skills/tradeskill/scripts/funding_scanner.py --symbols BTC,ETH,SOL,HYPE
 
-# 全市场筛选单边 24h 成交额 >= 500 万美元的 Top 15 跨所套利机会
+# 全市场筛选单边 24h 成交额 >= 500 万美元的 Top 15 套利机会
 python3 skills/tradeskill/scripts/funding_scanner.py --top 15 --min-vol 5000000
 
-# 输出结构化 JSON 供 Agent 下单与风控决策流水线消费
+# 输出结构化 JSON 供下游 Agent 流水线消费
 python3 skills/tradeskill/scripts/funding_scanner.py --symbols BTC,ETH,SOL,HYPE --json
 ```
 
-### 3. Claude Code 插件市场安装
-
-添加一次市场后即可按交易所或 DEX 整套安装：
+### 3. Claude Code 插件市场
 
 ```text
 /plugin marketplace add 0xethanq/crypto-trading-skills
 
-# 安装全平台路由或指定交易所/DEX 技能包
 /plugin install tradeskill-hub@crypto-trading-skills
 /plugin install hyperliquid-skills@crypto-trading-skills
 /plugin install okx-skills@crypto-trading-skills
@@ -73,34 +68,30 @@ python3 skills/tradeskill/scripts/funding_scanner.py --symbols BTC,ETH,SOL,HYPE 
 /plugin install uniswap-skills@crypto-trading-skills
 ```
 
-### 4. 一键脚本安装（带 SHA-256 校验）
+### 4. SHA-256 校验安装脚本
 
-支持传入单个技能 ID、平台名称（如 `hyperliquid`、`okx`、`kraken`、`htx`）或 `all`：
-
-**macOS / Linux：**
+支持传入单个技能 ID、平台名（`hyperliquid`、`okx`、`kraken`、`htx`）或 `all`：
 
 ```sh
+# macOS / Linux
 curl -fsSL "https://tradeskill.si/install.sh" | sh -s hyperliquid-market-data
 curl -fsSL "https://tradeskill.si/install.sh" | sh -s -- --client cursor kraken
 ```
 
-**Windows PowerShell：**
-
 ```powershell
+# Windows PowerShell
 powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskill.si/install.ps1'))) hyperliquid-market-data"
 ```
 
-### 5. 对话提示词全自动安装
+### 5. 对话提示词安装
 
-把下面这句话直接发给你的 AI 助手：
-
-> 根据 `https://tradeskill.si/install/skillhub.md` 帮我检查目录，并在当前客户端安装 `hyperliquid-market-data` 和 `okx-cex-market`。
+> 根据 `https://tradeskill.si/install/skillhub.md` 检查目录，并在当前客户端安装 `hyperliquid-market-data` 和 `okx-cex-market`。
 
 ---
 
-## 支持平台矩阵（16 家交易所与 DEX · 164 个技能）
+## 支持平台矩阵（16 家平台 · 164 个技能）
 
-| 平台 | 类型 | 收录与分发方式 | 开源许可 | 相关入口 |
+| 平台 | 类型 | 分发方式 | 开源许可 | 入口 |
 |---|---|---|---|---|
 | **OKX** (`okx`) | CEX | **18** 个直装 | MIT | [平台专页](https://tradeskill.si/exchanges/okx.html) · [上游仓库](https://github.com/okx/agent-skills) |
 | **Gate** (`gate`) | CEX | 仅官方源（20 个） | 未找到明确的再分发许可 | [平台专页](https://tradeskill.si/exchanges/gate.html) · [上游仓库](https://github.com/gate/gate-skills) |
@@ -123,7 +114,7 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 
 ## 可直装技能目录（共 110 个）
 
-展开任意交易所即可直接查看仓库内的 `SKILL.md`，或跳转至 [tradeskill.si](https://tradeskill.si/) 查看在线文件预览与一键提问提示词：
+展开任意交易所查看仓内 `SKILL.md`，或在 [tradeskill.si](https://tradeskill.si/) 查看在线文件预览与一键提示词：
 
 - [`tradeskill`](skills/tradeskill/SKILL.md) — 免密跨所永续资金费率与价差扫描器（Hyperliquid / OKX / Gate / Bitget / Binance / Bybit），并支持探索、校验与安装覆盖 16 家主流交易所与 DEX 的 164 个 AI 交易技能。（[站点首页](https://tradeskill.si/)）
 - [`astraquant-ops`](skills/astraquant-ops/SKILL.md) — 通过只读与 superadmin 门禁接口查询自托管 AstraQuant 节点的健康状态、策略广场、实时持仓、新闻事件簇与 Trace/回测。（[AstraQuant 三站导航](https://astraquant.top/)）
@@ -340,9 +331,9 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 </details>
 
 
-### 仅官方源安装技能（56 个）
+### 仅官方源引导技能（56 个）
 
-对于未提供可再分发许可或依赖上游 CLI 生成器（如 Gate、Binance Web3、BingX、BitMart）的技能，仓库索引指向其官方上游源与安装指南：
+未声明第三方再分发许可或依赖上游 CLI 生成器（Gate、Binance Web3、BingX、BitMart 等）的技能在 `catalog.json` 中索引并直链官方源：
 
 - **Gate**（20 个）：使用 Gate CLI / MCP 官方生成器安装 — [Gate 专区](https://tradeskill.si/exchanges/gate.html) · [官方仓库](https://github.com/gate/gate-skills)
 - **币安 Binance**（17 个）：从 binance/binance-skills-hub 安装 — [Binance 专区](https://tradeskill.si/exchanges/binance.html) · [官方仓库](https://github.com/binance/binance-skills-hub)
@@ -353,31 +344,31 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 
 ---
 
-## 精选交易教程与交易所对比
+## 技术指南与平台对比
 
-完整中文教程与横向评测见 [tradeskill.si/guides.html](https://tradeskill.si/guides.html)：
+完整中文文档见 [tradeskill.si/guides.html](https://tradeskill.si/guides.html)：
 
-- [OKX vs 币安 vs Gate AI 交易技能对比：CLI、免密行情与返佣怎么选](https://tradeskill.si/guides/okx-vs-binance-vs-gate-ai-skills.html) — 深度对比欧易 OKX（18 技能）、币安 Binance（21 技能）与 Gate（20 技能）官方 AI Agent 能力、CLI 架构、免密行情与 20% 手续费返佣。
+- [OKX vs 币安 vs Gate AI 技能对比：CLI 架构、免密行情与返佣](https://tradeskill.si/guides/okx-vs-binance-vs-gate-ai-skills.html) — 对比 OKX（18 技能）、币安（21 技能）与 Gate（20 技能）的 CLI 运行时、分发方式、免密行情边界与 20% 官方手续费返佣。
 - [Claude Code 加密货币交易教程：1 分钟安装交易所 Skill 并模拟试跑](https://tradeskill.si/guides/claude-code-crypto-trading-tutorial.html) — 手把手教你在 Claude Code 中通过一句提示词自动安装 ~/.claude/skills 加密货币交易技能，配置只读行情、模拟盘与安全防呆护栏。
 - [Cursor / Codex / Windsurf 接入 AI 交易技能：多客户端目录与打包部署](https://tradeskill.si/guides/cursor-codex-windsurf-trading-skills.html) — 一次搞懂 Cursor (~/.cursor/skills)、Codex (~/.agents/skills)、Windsurf 与 OpenCode 的技能目录差异，如何批量组合打包并跨 IDE 同步。
-- [免 API Key 的加密货币 AI 行情与投研技能盘点（7 大交易所零凭证直连）](https://tradeskill.si/guides/keyless-crypto-market-data-skills.html) — 盘点 OKX、Kraken、HTX、MEXC、币安、Gate 与 BitMart 无需配置交易所私钥或 API Key 即可免费运行的实时盘口、K 线、情绪与风控技能。
-- [AI 高频与量化交易返佣省钱指南：OKX/Gate/币安/Bitget 费率对比与防风控](https://tradeskill.si/guides/exchange-fee-rebates-for-ai-traders.html) — 对比 Gate 20%、欧易 OKX 20%、币安 Binance 20% 与 Bitget 15% 官方邀请返佣政策，算清高频 Bot 手续费节省空间，并掌握子账户/独立小号隔离防风控做法。
+- [免 API Key 加密货币 AI 行情与投研技能索引（7 家交易所）](https://tradeskill.si/guides/keyless-crypto-market-data-skills.html) — 整理 OKX、Kraken、HTX、MEXC、币安、Gate 与 BitMart 无需 API Key 即可运行的公开盘口、K 线、资金费率与风控审计技能。
+- [AI 自动化交易手续费返佣与隔离账户规范（OKX / Gate / 币安 / Bitget）](https://tradeskill.si/guides/exchange-fee-rebates-for-ai-traders.html) — 对比 Gate 20%、OKX 20%、币安 20% 与 Bitget 15% 官方返佣渠道，测算自动化策略手续费回收空间与子账户隔离风控规范。
 - [OKX 官方 Agent Skills 全套教程：Trade CLI 1.5.1 与 OnchainOS 实战](https://tradeskill.si/guides/okx-agent-trade-cli-tutorial.html) — 详解 @okx_ai/okx-trade-cli 与 onchainos CLI 安装配置、免密看盘、模拟盘下单、网格 Bot、以及官方 20% 返佣与原版切换方法。
 - [币安 Binance 官方 21 个 AI 技能全解析：CEX 下单、P2P 与 Web3 代币审计](https://tradeskill.si/guides/binance-cex-web3-ai-skills-guide.html) — 全面拆解币安官方 Binance Skills Hub 共 21 个 CEX 与 Web3 技能：包含现货合约、C2C P2P、市场热点排行、聪明钱追踪与新币合约安全审计。
 - [Gate vs Bitget AI 交易与 Bot 机器人指南：投研风控 vs UTA 统一账户](https://tradeskill.si/guides/gate-bitget-ai-trading-bots-guide.html) — 对比 Gate 官方 CEX/Bot/情报风控 20 技能矩阵与 Bitget UTA v3 (bgc CLI) + Bitget Wallet RWA 链上套件，附 Gate 20% 与 Bitget 15% 返佣配置说明。
 - [Coinbase vs Kraken vs Bybit AI 技能对比：OAuth MCP、Rust 模拟盘与 V5 CLI](https://tradeskill.si/guides/coinbase-kraken-bybit-ai-agent-comparison.html) — 深入比较 Coinbase（CLI + 托管 OAuth MCP + x402）、Kraken（Rust 单二进制 + 内置免密 Paper 模拟盘 18 技能）与 Bybit V5 Trading Skill 适用场景。
 - [链上 DEX AI 交易指南：Uniswap vs Jupiter vs OnchainOS 多链技能对比](https://tradeskill.si/guides/dex-ai-trading-uniswap-vs-jupiter.html) — 深度对比 Uniswap Labs（8 个 Swap/v4 LP/DCA/Hook 安全审计技能）、Jupiter（Solana Swap v2/Lend/Perps）与 OKX OnchainOS 链上技能使用边界与私钥安全。
-- [7×24 小时无人值守 OKX AI 量化终端：AstraQuant 部署与 20% 返佣实战指南](https://tradeskill.si/guides/astraquant-247-okx-ai-trading-bot.html) — 详解如何将 TradeSkill（Claude Code / Cursor 交易所技能）与姊妹开源终端 AstraQuant (okx.astraquant.top) 组合：15 分钟周期 AI 投委会协同、17 项物理风控与 20% 永久返佣。
+- [OKX 7×24 AI 量化终端：AstraQuant v1.0.2 部署与 20% 返佣指南](https://tradeskill.si/guides/astraquant-247-okx-ai-trading-bot.html) — 结合 TradeSkill 与 AstraQuant v1.0.2 (okx.astraquant.top) 搭建自托管 OKX 永续终端：V3 多 Playbook、62 项风控与 20% 返佣。
 - [Hyperliquid AI 交易 Agent 实战指南：API 钱包与跨所资金费率套利](https://tradeskill.si/guides/hyperliquid-ai-trading-agent-guide.html) — 详解如何为 Claude Code 与 Cursor 接入 Hyperliquid 8 个 MIT 技能：免密 L2 盘口与小时费率扫描、仅交易 API Wallet 安全隔离、TWAP 与跨所资金费率套利实战。
-- [AstraQuant v9.2 实战教程：AI 助手、48 项风控与分批止盈](https://tradeskill.si/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) — 了解如何在 AstraQuant 管理 OKX 模拟盘与实盘的 48 项风控参数，预览 Agent 提案对风控阈值的影响，并审核配置变更。附智能委托和 TP1/TP2 分批止盈说明。
-- [7×24 小时 Gate AI 量化终端 AstraQuant 专版部署与 20% 返佣指南](https://tradeskill.si/guides/astraquant-247-gate-ai-trading-bot.html) — 结合 TradeSkill Gate 技能与 AstraQuant Gate 专版 (gate.astraquant.top) 搭建 7×24 USDT 永续量化终端，配双钥接入、条件单止损与 20% 返佣。
-- [AstraQuant Binance 专版教程：7x24 USDⓈ-M 量化与币安 20% 返佣](https://tradeskill.si/guides/astraquant-247-binance-ai-trading-bot.html) — 结合 TradeSkill 币安技能与 AstraQuant Binance 专版 (bn.astraquant.top) 搭建 7×24 USDⓈ-M 永续终端，配 HMAC 签名、Algo 止损与 20% 返佣。
+- [AstraQuant v1.0.2 控制面指南：V3 策略工作台、62 项风控与 AI 助手](https://tradeskill.si/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) — 详解 AstraQuant v1.0.2 策略工作台、62 项模拟盘/实盘共用风控、AI 助手结构化 Diff 审批、smart 智能委托与 TP1/TP2 分批止盈。
+- [Gate 7×24 AI 量化终端：AstraQuant Gate 专版部署与 20% 返佣指南](https://tradeskill.si/guides/astraquant-247-gate-ai-trading-bot.html) — 结合 TradeSkill Gate 技能与 AstraQuant Gate 专版 (gate.astraquant.top) 搭建自托管 V4 永续终端，支持双钥接入、条件单止损与 20% 返佣。
+- [Binance 7×24 AI 量化终端：AstraQuant 专版部署与 20% 返佣](https://tradeskill.si/guides/astraquant-247-binance-ai-trading-bot.html) — 结合 TradeSkill 币安技能与 AstraQuant Binance 专版 (bn.astraquant.top) 部署 USDⓈ-M 永续终端，含 Algo 止损、62 项风控与 20% 返佣。
 
 ---
 
-## 官方交易所手续费返佣专区
+## 官方交易所手续费返佣（可选降本渠道）
 
-更多细则与费率说明见 [tradeskill.si/rebates.html](https://tradeskill.si/rebates.html)：
+以下为 [tradeskill.si/rebates.html](https://tradeskill.si/rebates.html) 核验的官方邀请入口，适合为自动化策略开立隔离实盘小号（老账号可直接免费使用全部技能）：
 
 | 交易所 | 邀请码 | 返佣比例 | 官方注册入口 |
 |---|---|---|---|
@@ -388,21 +379,21 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 
 ---
 
-## 姊妹开源引擎：AstraQuant 三大单所量化实盘终端
+## 姊妹项目：AstraQuant v1.0.2（7×24 自托管量化终端）
 
-除了在 Claude Code / Cursor 等助手内按需调用技能，如需 7×24 小时无人值守自动化实盘节点与可视化看板，可部署姊妹项目 **AstraQuant** 对应单所专版（内置多模型 AI 投委会、Fail-Closed 物理风控闸门、云端止损保护与 20% 官方返佣引导）：
+如需 7×24 无人值守自托管执行节点与实时看板，可部署单所隔离的 **AstraQuant v1.0.2** 专版——内置 V3 多 Playbook 量化优先（Zero-Token Idle + AI 风险否决）、6 标签策略中心（回测工作台 + Deflated Sharpe / PBO + 影子沙箱）、62 项 Fail-Closed 物理风控与云端 OCO/Algo 止损：
 
-| 专版 | 覆盖交易所 | 在线实盘终端 | GitHub 仓库 | 图文部署指南 |
+| 专版 | 交易所 | 在线终端 | GitHub 仓库 | 部署文档 |
 |---|---|---|---|---|
-| **AstraQuant · OKX** | OKX V5 永续合约 | [okx.astraquant.top](https://okx.astraquant.top/) | [`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent) | [OKX 实战指南](https://tradeskill.si/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) |
+| **AstraQuant · OKX** | OKX V5 永续合约 | [okx.astraquant.top](https://okx.astraquant.top/) | [`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent) | [OKX v1.0.2 指南](https://tradeskill.si/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) |
 | **AstraQuant · Gate** | Gate.io V4 USDT 永续 | [gate.astraquant.top](https://gate.astraquant.top/) | [`0xethanq/astra-quant-gate`](https://github.com/0xethanq/astra-quant-gate) | [Gate 专版指南](https://tradeskill.si/guides/astraquant-247-gate-ai-trading-bot.html) |
 | **AstraQuant · Binance** | 币安 USDⓈ-M 永续 | [bn.astraquant.top](https://bn.astraquant.top/) | [`0xethanq/astra-quant-binance`](https://github.com/0xethanq/astra-quant-binance) | [Binance 专版指南](https://tradeskill.si/guides/astraquant-247-binance-ai-trading-bot.html) |
 
 ---
 
-## 安全边界、归因透明与 CI 校验
+## 安全边界、归因披露与 CI 校验
 
-1. **凭证仅留存在本地**：TradeSkill 不托管也不经过任何交易所 API Key、Passphrase 或钱包/API Wallet 私钥。
-2. **先行情/模拟盘，后实盘**：建议优先运行免密行情技能（如 `hyperliquid-market-data`、`okx-cex-market`、`kraken-market-intel`、`htx-market-overview`）或交易所内置模拟盘/Testnet 验证工作流。
-3. **OKX AI Builder 订单归因透明披露**：仅 `skills/okx-cex-trade` 与 `skills/okx-cex-bot` 按照 [OKX AI Builder 接入规范](https://www.okx.com/zh-hans/help/ai-builder-program-integration-guide) 保留 `--aiBuilderCode` 订单归因参数（[OKX 官方原仓地址](https://github.com/okx/agent-skills)）；其余 106 个可直装技能均保留上游 MIT / Apache-2.0 许可证与原版命令（Hyperliquid 跨目录相对文档链接已规范化为锁定 Commit 直链）。
-4. **自动 CI 校验**：每次推送都会触发 [`.github/workflows/validate.yml`](.github/workflows/validate.yml)，自动校验全部 110 个技能的 `SKILL.md` Frontmatter、许可证文件、插件清单完整性与资金费率扫描器离线自测。
+1. **凭证仅留存本地**：TradeSkill 不托管也不经过任何交易所 API Key、Passphrase 或钱包私钥。
+2. **只读与模拟盘优先**：优先使用免密行情技能（`hyperliquid-market-data`、`okx-cex-market`、`kraken-market-intel`、`htx-market-overview`）或模拟盘/Testnet 验证后再开启实盘。
+3. **OKX AI Builder 归因透明披露**：仅 `skills/okx-cex-trade` 与 `skills/okx-cex-bot` 按 [OKX AI Builder 接入规范](https://www.okx.com/zh-hans/help/ai-builder-program-integration-guide) 保留 `--aiBuilderCode` 订单归因参数（[OKX 官方原仓](https://github.com/okx/agent-skills)）；其余 106 个直装技能保持上游 MIT / Apache-2.0 原样。
+4. **自动 CI 校验**：[`.github/workflows/validate.yml`](.github/workflows/validate.yml) 在每次推送时校验全部 110 个技能的 Frontmatter、许可证、插件清单与离线自测。

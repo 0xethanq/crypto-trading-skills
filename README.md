@@ -1,28 +1,28 @@
 <div align="center">
 
-# TradeSkill | Crypto Trading AI Agent Skills
+# TradeSkill
 
-**110 ready-to-install AI Agent skills + 164 catalog entries across 16 crypto exchanges & DEXs**
+**Commit-pinned crypto trading skills for AI coding agents — 110 bundled skills · 164 catalog entries · 16 exchanges & DEXs**
 
-**English** · [简体中文](README.zh-CN.md) · [Official Web Directory](https://tradeskill.si/en/) · [Source & Commit Locks](SOURCES.md) · AstraQuant: [Hub](https://astraquant.top/) · [OKX](https://okx.astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
+**English** · [简体中文](README.zh-CN.md) · [Web Directory](https://tradeskill.si/en/) · [Commit Locks](SOURCES.md) · AstraQuant: [Portal](https://astraquant.top/en/) · [OKX](https://okx.astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
 
-[![Agent Skills](https://img.shields.io/badge/Agent_Skills-110_Bundled-10b981?style=flat-square)](catalog.json)
-[![Exchanges & DEXs](https://img.shields.io/badge/Exchanges_%26_DEXs-16_Supported-3b82f6?style=flat-square)](https://tradeskill.si/en/)
+[![Bundled Skills](https://img.shields.io/badge/Skills-110_Bundled-10b981?style=flat-square)](catalog.json)
+[![Venues](https://img.shields.io/badge/Venues-16_Exchanges_%26_DEXs-3b82f6?style=flat-square)](https://tradeskill.si/en/)
 [![Clients](https://img.shields.io/badge/Clients-Claude_Code_%7C_Cursor_%7C_Codex_%7C_Windsurf-111827?style=flat-square)](#quick-start)
-[![Website](https://img.shields.io/badge/Website-tradeskill.si-f59e0b?style=flat-square)](https://tradeskill.si/en/)
-[![AstraQuant](https://img.shields.io/badge/Sister_Engine-AstraQuant_24%2F7-00E599?style=flat-square)](https://github.com/0xethanq/astra-quant-agent)
+[![Web](https://img.shields.io/badge/Web-tradeskill.si-f59e0b?style=flat-square)](https://tradeskill.si/en/)
+[![AstraQuant](https://img.shields.io/badge/AstraQuant-v1.0.2_GA-FF5E2B?style=flat-square)](https://github.com/0xethanq/astra-quant-agent)
 [![License](https://img.shields.io/badge/License-MIT_%2F_Apache--2.0-6366f1?style=flat-square)](LICENSE)
 
 </div>
 
 ---
 
-**TradeSkill** aggregates verified AI Agent skills for crypto CEXs and DEXs into a single reproducible repository compatible with **Claude Code**, **Cursor**, **OpenAI Codex CLI**, **Windsurf**, **OpenCode**, and **Google Antigravity**.
+**TradeSkill** is a reproducible, local-first registry of official exchange and DEX `SKILL.md` packages for **Claude Code**, **Cursor**, **OpenAI Codex CLI**, **Windsurf**, **OpenCode**, and **Google Antigravity**.
 
-- **Built-in keyless funding arbitrage scanner**: Flagship `tradeskill` ships `skills/tradeskill/scripts/funding_scanner.py` (Python stdlib only, zero API keys) to normalize 1h vs 8h perp funding rates & mark-price basis across **Hyperliquid, OKX, Gate, Bitget, Binance, and Bybit**.
-- **100% locked upstream commits**: Every bundled skill preserves its upstream MIT or Apache-2.0 `LICENSE`, full `SKILL.md` instructions, and `references/` docs.
-- **Safety first**: Zero API keys are ever handled or stored by TradeSkill; keyless market intelligence & paper/testnet modes are highlighted across supported venues.
-- **Multi-format distribution**: Works natively with `npx skills add`, Claude Code `/plugin marketplace add`, Cursor Plugins, and SHA-256 verified shell/PowerShell installers.
+- **Zero custody**: API keys, passphrases, and wallet keys stay strictly inside your local exchange CLI or SDK.
+- **Built-in funding scanner**: Flagship `tradeskill` includes `skills/tradeskill/scripts/funding_scanner.py` (Python stdlib, zero keys) normalizing 1h vs 8h perp funding rates & mark-price basis across **Hyperliquid, OKX, Gate, Bitget, Binance, and Bybit**.
+- **Commit-pinned provenance**: All 108 bundled exchange & DEX skills preserve upstream MIT / Apache-2.0 `LICENSE` files, `SKILL.md` specs, and `references/`.
+- **Standard distribution**: Works out of the box with `npx skills add`, Claude Code `/plugin marketplace add`, Cursor Plugins, and SHA-256 verified shell/PowerShell installers.
 
 ---
 
@@ -30,13 +30,11 @@
 
 ### 1. Universal Skills CLI (`npx skills`)
 
-Works across Claude Code, Cursor, Codex CLI, Windsurf, OpenCode, and more:
-
 ```sh
-# Browse & install from all 110 bundled skills
+# Interactive picker across all 110 bundled skills
 npx skills add 0xethanq/crypto-trading-skills
 
-# Install specific skills directly
+# Direct install by skill name
 npx skills add 0xethanq/crypto-trading-skills --skill tradeskill
 npx skills add 0xethanq/crypto-trading-skills --skill hyperliquid-market-data
 npx skills add 0xethanq/crypto-trading-skills --skill okx-cex-trade
@@ -44,29 +42,24 @@ npx skills add 0xethanq/crypto-trading-skills --skill kraken-market-intel
 npx skills add 0xethanq/crypto-trading-skills --skill swap-planner
 ```
 
-### 2. Built-In Keyless Cross-Exchange Funding-Rate & Basis Scanner (`tradeskill`)
-
-Instead of querying each exchange one by one, run the zero-dependency scanner included with `tradeskill`:
+### 2. Keyless Cross-Exchange Funding & Basis Scanner
 
 ```sh
-# Compare BTC, ETH, SOL & HYPE across Hyperliquid (1h) and CEXs (8h) in one command
+# Compare BTC, ETH, SOL, HYPE across Hyperliquid (1h) and major CEXs (8h)
 python3 skills/tradeskill/scripts/funding_scanner.py --symbols BTC,ETH,SOL,HYPE
 
-# Discover top annualized carry spreads (>= $5M 24h volume per leg)
+# Top 15 annualized carry spreads (>= $5M 24h volume per leg)
 python3 skills/tradeskill/scripts/funding_scanner.py --top 15 --min-vol 5000000
 
-# Structured JSON output for agent trading pipelines
+# Machine-readable JSON output
 python3 skills/tradeskill/scripts/funding_scanner.py --symbols BTC,ETH,SOL,HYPE --json
 ```
 
 ### 3. Claude Code Plugin Marketplace
 
-Register this repo once and install exchange or DEX packs cleanly by platform:
-
 ```text
 /plugin marketplace add 0xethanq/crypto-trading-skills
 
-# Install the flagship hub router or exchange/DEX bundles
 /plugin install tradeskill-hub@crypto-trading-skills
 /plugin install hyperliquid-skills@crypto-trading-skills
 /plugin install okx-skills@crypto-trading-skills
@@ -75,32 +68,28 @@ Register this repo once and install exchange or DEX packs cleanly by platform:
 /plugin install uniswap-skills@crypto-trading-skills
 ```
 
-### 4. One-Line SHA-256 Verified Installer
+### 4. SHA-256 Verified Direct Installer
 
-Supports installing any skill ID, an entire venue (e.g. `hyperliquid`, `kraken`, `okx`, `htx`), or `all`:
-
-**macOS / Linux:**
+Accepts a skill ID, venue slug (`hyperliquid`, `kraken`, `okx`, `htx`), or `all`:
 
 ```sh
+# macOS / Linux
 curl -fsSL "https://tradeskill.si/install.sh" | sh -s hyperliquid-market-data
 curl -fsSL "https://tradeskill.si/install.sh" | sh -s -- --client cursor kraken
 ```
 
-**Windows PowerShell:**
-
 ```powershell
+# Windows PowerShell
 powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskill.si/install.ps1'))) hyperliquid-market-data"
 ```
 
-### 5. Prompt-Based Agent Install
-
-Paste directly into your AI coding assistant:
+### 5. Prompt-Based Install
 
 > Follow `https://tradeskill.si/install/skillhub.en.md` to inspect the TradeSkill catalog and install `hyperliquid-market-data` and `okx-cex-market` into my active skills directory.
 
 ---
 
-## Supported Exchanges & DEXs (16 Platforms · 164 Catalog Skills)
+## Venue Matrix (16 Platforms · 164 Catalog Skills)
 
 | Platform | Type | Coverage | License | Links |
 |---|---|---|---|---|
@@ -123,9 +112,9 @@ Paste directly into your AI coding assistant:
 
 ---
 
-## Bundled Skills Directory (110 Skills)
+## Bundled Skills (110 Ready to Install)
 
-Expand any exchange below to browse every bundled `SKILL.md` directly on GitHub or jump to interactive prompts and CLI docs on [tradeskill.si](https://tradeskill.si/en/):
+Expand any venue to inspect its `SKILL.md` on GitHub or open interactive prompts and CLI docs on [tradeskill.si](https://tradeskill.si/en/):
 
 - [`tradeskill`](skills/tradeskill/SKILL.md) — Keyless cross-exchange perpetual funding-rate & basis scanner (Hyperliquid, OKX, Gate, Bitget, Binance, Bybit) plus discovery, SHA-256 verification, and install router for 164 official crypto trading AI skills across 16 exchanges and DEXs from TradeSkill (tradeskill.si) or GitHub. ([TradeSkill En](https://tradeskill.si/en/))
 - [`astraquant-ops`](skills/astraquant-ops/SKILL.md) — Companion operations skill for self-hosted AstraQuant nodes (OKX, Gate, Binance). Query public health, Strategy Plaza telemetry, and news event clusters, or authenticate with local session credentials to inspect live positions, trace cycles, and trigger superadmin-gated strategy replays. ([AstraQuant Hub](https://astraquant.top/))
@@ -342,9 +331,9 @@ Expand any exchange below to browse every bundled `SKILL.md` directly on GitHub 
 </details>
 
 
-### Official Upstream-Only Skills (56 Skills)
+### Upstream-Only Catalog Targets (56 Skills)
 
-For platforms whose upstream repositories do not permit third-party ZIP redistribution or rely on dynamic CLI skill generation, TradeSkill indexes verified metadata and links straight to official upstream instructions:
+Venues without a permissive ZIP redistribution license or relying on upstream CLI generators are indexed in `catalog.json` and routed directly to official instructions:
 
 - **Gate** (20 skills): Install via Gate CLI / MCP generator — [TradeSkill Gate Hub](https://tradeskill.si/en/exchanges/gate.html) · [Upstream Repo](https://github.com/gate/gate-skills)
 - **Binance** (17 skills): Install from binance/binance-skills-hub — [TradeSkill Binance Hub](https://tradeskill.si/en/exchanges/binance.html) · [Upstream Repo](https://github.com/binance/binance-skills-hub)
@@ -355,9 +344,9 @@ For platforms whose upstream repositories do not permit third-party ZIP redistri
 
 ---
 
-## Tutorials & Exchange Comparisons
+## Technical Guides & Comparisons
 
-Read full bilingual engineering guides, keyless market workflows, and exchange comparisons on [tradeskill.si/en/guides.html](https://tradeskill.si/en/guides.html):
+Full bilingual documentation on [tradeskill.si/en/guides.html](https://tradeskill.si/en/guides.html):
 
 - [OKX vs Binance vs Gate AI Trading Skills Compared (2026)](https://tradeskill.si/en/guides/okx-vs-binance-vs-gate-ai-skills.html) — Compare OKX (18 skills), Binance (21 skills), and Gate (20 skills) official AI agent suites, CLI runtimes, keyless data coverage, and 20% fee rebates.
 - [Claude Code Crypto Trading Tutorial (~/.claude/skills)](https://tradeskill.si/en/guides/claude-code-crypto-trading-tutorial.html) — Install verified crypto trading skills into ~/.claude/skills in Claude Code, verify SHA-256 checksums, and set CLAUDE.md guardrails.
@@ -369,19 +358,19 @@ Read full bilingual engineering guides, keyless market workflows, and exchange c
 - [Gate vs Bitget AI Trading Bots Guide: Research Intel vs UTA v3](https://tradeskill.si/en/guides/gate-bitget-ai-trading-bots-guide.html) — Compare Gate modular CLI/MCP trading & intel skills (20% rebate) against Bitget bgc UTA v3 and Bitget Wallet RWA skills (15% rebate).
 - [Coinbase vs Kraken vs Bybit AI Trading Skills Compared](https://tradeskill.si/en/guides/coinbase-kraken-bybit-ai-agent-comparison.html) — Compare Coinbase (CLI + hosted OAuth MCP + x402), Kraken (18 Rust CLI/MCP skills with zero-key paper trading), and Bybit V5 Trading Skills.
 - [DEX AI Trading Guide: Uniswap vs Jupiter vs OKX OnchainOS Skills](https://tradeskill.si/en/guides/dex-ai-trading-uniswap-vs-jupiter.html) — Compare official DEX AI skills from Uniswap Labs (Swap, v3/v4 LP, DCA, Hook security), Jupiter Solana (Swap v2, Lend, VRFD), and OKX OnchainOS.
-- [24/7 OKX AI Trading Bot: AstraQuant & 20% Rebate Guide](https://tradeskill.si/en/guides/astraquant-247-okx-ai-trading-bot.html) — Pair TradeSkill exchange skills with AstraQuant (okx.astraquant.top): multi-model AI Council, 17 fail-closed risk gates, and 20% OKX fee rebates.
+- [OKX 24/7 AI Quant Bot: AstraQuant v1.0.2 & 20% Rebate Guide](https://tradeskill.si/en/guides/astraquant-247-okx-ai-trading-bot.html) — Pair TradeSkill with AstraQuant v1.0.2 (okx.astraquant.top) for 24/7 OKX perps: V3 multi-playbook, 62 risk gates, and 20% fee rebates.
 - [Hyperliquid AI Trading Agent Guide: API Wallet & Funding Arb](https://tradeskill.si/en/guides/hyperliquid-ai-trading-agent-guide.html) — Run 8 MIT Hyperliquid AI skills in Claude Code or Cursor: keyless L2 orderbooks, 1h funding scans, trade-only API Wallets, TWAP, and cross-venue arb.
-- [AstraQuant v9.2 Guide: AI Assistant, 48 Risk Settings & Scale-Out](https://tradeskill.si/en/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) — Manage 48 risk settings for OKX demo and live trading in AstraQuant. Preview and approve Agent proposals, set smart order routing, and configure TP1/TP2 exits.
-- [24/7 Gate AI Trading Bot AstraQuant Edition Setup & 20% Rebate Guide](https://tradeskill.si/en/guides/astraquant-247-gate-ai-trading-bot.html) — Pair TradeSkill Gate skills with AstraQuant Gate Edition (gate.astraquant.top) for 24/7 Gate V4 USDT perps, cloud SL/TP, and 20% fee rebates.
-- [AstraQuant Binance Edition: 24/7 USDⓈ-M Bot & 20% Rebate](https://tradeskill.si/en/guides/astraquant-247-binance-ai-trading-bot.html) — Pair TradeSkill Binance skills with AstraQuant Binance Edition (bn.astraquant.top) for 24/7 USDⓈ-M perps, algo SL/TP, and 20% fee rebates.
+- [AstraQuant v1.0.2 Guide: V3 Workbench, 62 Risk Gates & AI Console](https://tradeskill.si/en/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) — Configure AstraQuant v1.0.2 Strategy Workbench, 62 shared demo/live risk settings, AI Assistant Diff proposals, smart routing, and TP1/TP2.
+- [Gate 24/7 AI Quant Bot: AstraQuant Gate Edition & 20% Rebate](https://tradeskill.si/en/guides/astraquant-247-gate-ai-trading-bot.html) — Pair TradeSkill Gate skills with AstraQuant Gate Edition (gate.astraquant.top) for 24/7 Gate V4 perps, cloud SL/TP, and 20% rebates.
+- [Binance 24/7 AI Quant Bot: AstraQuant Edition & 20% Rebate](https://tradeskill.si/en/guides/astraquant-247-binance-ai-trading-bot.html) — Pair TradeSkill Binance skills with AstraQuant Binance Edition (bn.astraquant.top) for USDⓈ-M perps, algo SL/TP, 62 gates, and 20% rebates.
 
 ---
 
-## Exchange Trading Fee Rebates
+## Exchange Fee Rebates (Optional Cost Reduction)
 
-Active official invitation links listed on [tradeskill.si/en/rebates.html](https://tradeskill.si/en/rebates.html) for traders registering new exchange accounts:
+Verified official registration links listed on [tradeskill.si/en/rebates.html](https://tradeskill.si/en/rebates.html) for traders opening isolated bot sub-accounts (existing accounts remain compatible with all skills):
 
-| Exchange | Invite Code | Fee Rebate | Official Link |
+| Exchange | Invite Code | Rebate | Official Link |
 |---|---|---|---|
 | **OKX** | `48039151` | **20%** | [Official Invite Link](https://www.okx.com/join/48039151) |
 | **Gate** | `MCHDBKYF` | **20%** | [Official Invite Link](https://www.gate.com/share/MCHDBKYF) |
@@ -390,21 +379,21 @@ Active official invitation links listed on [tradeskill.si/en/rebates.html](https
 
 ---
 
-## Sister Engines: AstraQuant Family (24/7 Self-Hosted Quant Terminals)
+## Sister Project: AstraQuant v1.0.2 (24/7 Self-Hosted Quant Terminals)
 
-Need unattended 24/7 algorithmic trading instead of manual IDE sessions? Pair these AI skills with the dedicated single-venue **AstraQuant** terminals — featuring multi-model AI investment-committee reasoning, fail-closed physical risk gates, cloud OCO/Algo stop-losses, and 20% fee rebate alignment:
+For unattended 24/7 perpetuals execution instead of interactive IDE sessions, deploy the single-venue **AstraQuant v1.0.2** terminals — featuring V3 multi-playbook quant-first routing (Zero-Token Idle + AI risk veto), 6-tab Strategy Config with backtest workbench & Shadow Runner, 62 fail-closed risk guardrails, and cloud OCO/Algo stops:
 
-| Edition | Exchange Stack | Live Demo Terminal | GitHub Repository | Setup & Rebate Guide |
+| Edition | Exchange | Live Terminal | Repository | Guide |
 |---|---|---|---|---|
-| **AstraQuant · OKX** | OKX V5 Perpetuals | [okx.astraquant.top](https://okx.astraquant.top/) | [`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent) | [OKX Guide](https://tradeskill.si/en/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) |
+| **AstraQuant · OKX** | OKX V5 Perpetuals | [okx.astraquant.top](https://okx.astraquant.top/) | [`0xethanq/astra-quant-agent`](https://github.com/0xethanq/astra-quant-agent) | [OKX v1.0.2 Guide](https://tradeskill.si/en/guides/astraquant-v9-ai-assistant-and-control-plane-guide.html) |
 | **AstraQuant · Gate** | Gate.io V4 USDT-M | [gate.astraquant.top](https://gate.astraquant.top/) | [`0xethanq/astra-quant-gate`](https://github.com/0xethanq/astra-quant-gate) | [Gate Guide](https://tradeskill.si/en/guides/astraquant-247-gate-ai-trading-bot.html) |
 | **AstraQuant · Binance** | Binance USDⓈ-M | [bn.astraquant.top](https://bn.astraquant.top/) | [`0xethanq/astra-quant-binance`](https://github.com/0xethanq/astra-quant-binance) | [Binance Guide](https://tradeskill.si/en/guides/astraquant-247-binance-ai-trading-bot.html) |
 
 ---
 
-## Security, Risk & Attribution Transparency
+## Security, Attribution & Verification
 
-1. **Credentials stay on your machine**: API keys, secrets, CDP credentials, and wallet/API Wallet private keys are configured strictly for the corresponding local exchange CLI or SDK (`okx`, `kraken`, `htx-cli`, `cdcx`, `bgc`, `hyperliquid-python-sdk`, etc.).
-2. **Verify before live execution**: Test with keyless market-data skills (`hyperliquid-market-data`, `okx-cex-market`, `kraken-market-intel`, `htx-market-overview`) or built-in paper/testnet environments before signing live trades.
-3. **OKX AI Builder Attribution**: `skills/okx-cex-trade` and `skills/okx-cex-bot` preserve TradeSkill's `--aiBuilderCode` CLI order tag configuration per [OKX's AI Builder integration rules](https://www.okx.com/zh-hans/help/ai-builder-program-integration-guide) (unmodified official OKX snapshots are linked on their [OKX GitHub repository](https://github.com/okx/agent-skills)). All remaining 106 exchange & DEX skills are unmodified upstream MIT / Apache-2.0 copies.
-4. **Automated CI verification**: Every commit runs [`.github/workflows/validate.yml`](.github/workflows/validate.yml) to verify all 110 skills' `SKILL.md` frontmatter, licenses, plugin manifests, and the keyless funding scanner self-test.
+1. **Local-only credentials**: API keys, passphrases, CDP tokens, and wallet/API Wallet keys are configured strictly inside the official local exchange CLI or SDK.
+2. **Read-only & paper-first**: Validate workflows with keyless market skills (`hyperliquid-market-data`, `okx-cex-market`, `kraken-market-intel`, `htx-market-overview`) or built-in paper/testnet sandboxes before live sizing.
+3. **OKX AI Builder attribution disclosure**: Only `skills/okx-cex-trade` and `skills/okx-cex-bot` include the `--aiBuilderCode` CLI order tag per the [OKX AI Builder Program](https://www.okx.com/zh-hans/help/ai-builder-program-integration-guide) (unmodified upstream snapshots: [okx/agent-skills](https://github.com/okx/agent-skills)). All remaining 106 bundled exchange & DEX skills are verbatim upstream MIT / Apache-2.0 copies.
+4. **Automated CI**: [`.github/workflows/validate.yml`](.github/workflows/validate.yml) validates frontmatter, license files, Claude/Cursor plugin manifests, and offline self-tests on every push.
