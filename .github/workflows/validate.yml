@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -27,38 +30,51 @@ jobs:
           root = pathlib.Path('.')
           skills_dir = root / 'skills'
           dirs = sorted(p for p in skills_dir.iterdir() if p.is_dir())
-          assert len(dirs) == 110, f'Expected 110 skill dirs, found {len(dirs)}'
-          assert (skills_dir / 'tradeskill' / 'scripts' / 'funding_scanner.py').is_file()
-          assert (skills_dir / 'astraquant-ops' / 'scripts' / 'astraquant_cli.py').is_file()
+          if len(dirs) != 110:
+              raise ValueError(f'Expected 110 skill dirs, found {len(dirs)}')
+          if not (skills_dir / 'tradeskill' / 'scripts' / 'funding_scanner.py').is_file():
+              raise ValueError('Missing funding_scanner.py')
+          if not (skills_dir / 'astraquant-ops' / 'scripts' / 'astraquant_cli.py').is_file():
+              raise ValueError('Missing astraquant_cli.py')
 
           for d in dirs:
               skill_md = d / 'SKILL.md'
-              assert skill_md.is_file(), f'Missing {skill_md}'
-              assert (d / 'LICENSE').is_file() or (d / 'LICENSE.md').is_file(), f'Missing LICENSE in {d}'
+              if not skill_md.is_file():
+                  raise ValueError(f'Missing {skill_md}')
+              if not ((d / 'LICENSE').is_file() or (d / 'LICENSE.md').is_file()):
+                  raise ValueError(f'Missing LICENSE in {d}')
               txt = skill_md.read_text(encoding='utf-8')
-              assert txt.startswith('---') and txt.count('---') >= 2, f'Invalid frontmatter fence in {skill_md}'
+              if not (txt.startswith('---') and txt.count('---') >= 2):
+                  raise ValueError(f'Invalid frontmatter fence in {skill_md}')
               fm = txt.split('---', 2)[1]
-              assert re.search(r'(?m)^name\s*:\s*\S+', fm), f'Missing name in {skill_md}'
-              assert re.search(r'(?m)^description\s*:', fm), f'Missing description in {skill_md}'
+              if not re.search(r'(?m)^name\s*:\s*\S+', fm):
+                  raise ValueError(f'Missing name in {skill_md}')
+              if not re.search(r'(?m)^description\s*:', fm):
+                  raise ValueError(f'Missing description in {skill_md}')
 
           catalog = json.loads((root / 'catalog.json').read_text(encoding='utf-8'))
-          assert catalog['stats']['bundledSkills'] == 110
+          if catalog['stats']['bundledSkills'] != 110:
+              raise ValueError(f'Unexpected bundledSkills count: {catalog["stats"]["bundledSkills"]}')
 
           claude = json.loads((root / '.claude-plugin' / 'marketplace.json').read_text(encoding='utf-8'))
           covered = set()
           for plugin in claude['plugins']:
               for rel in plugin['skills']:
                   target = (root / rel).resolve()
-                  assert (target / 'SKILL.md').is_file(), f'Broken Claude plugin skill path: {rel}'
+                  if not (target / 'SKILL.md').is_file():
+                      raise ValueError(f'Broken Claude plugin skill path: {rel}')
                   covered.add(target.name)
-          assert covered == {d.name for d in dirs}, 'Claude marketplace missing or extra skill paths'
+          if covered != {d.name for d in dirs}:
+              raise ValueError('Claude marketplace missing or extra skill paths')
 
           cursor_plugin = json.loads((root / '.cursor-plugin' / 'plugin.json').read_text(encoding='utf-8'))
-          assert re.fullmatch(r'[a-z0-9]([a-z0-9.-]*[a-z0-9])?', cursor_plugin['name'])
+          if not re.fullmatch(r'[a-z0-9]([a-z0-9.-]*[a-z0-9])?', cursor_plugin['name']):
+              raise ValueError(f'Invalid Cursor plugin name: {cursor_plugin["name"]}')
 
           cursor_mp = json.loads((root / '.cursor-plugin' / 'marketplace.json').read_text(encoding='utf-8'))
           for entry in cursor_mp['plugins']:
-              assert set(entry.keys()) <= {'name', 'source', 'description', 'minClientVersions'}, entry
+              if not (set(entry.keys()) <= {'name', 'source', 'description', 'minClientVersions'}):
+                  raise ValueError(f'Unexpected keys in Cursor marketplace entry: {entry}')
 
           print(f'Validated {len(dirs)} skills, {len(claude["plugins"])} Claude plugins, and Cursor manifests.')
           PY
