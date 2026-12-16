@@ -1,4 +1,4 @@
-# TradeSkill PowerShell installer.
+﻿# TradeSkill PowerShell installer.
 #   powershell -NoProfile -Command "& ([scriptblock]::Create((irm <origin>/install.ps1))) <skill-id|platform|all> -Origin <origin>"
 [CmdletBinding()]
 param(
@@ -7,6 +7,7 @@ param(
     [string]$Client = "",
     [string]$Dir = "",
     [string]$Origin = "",
+    [switch]$AllowCustomOrigin,
     [switch]$List,
     [switch]$Help
 )
@@ -21,11 +22,12 @@ Usage:
   & ([scriptblock]::Create((irm <origin>/install.ps1))) <skill-id|platform|all> [options]
 
 Options:
-  -Client <name>   claude | codex | agents | cursor | opencode | windsurf
-  -Dir <path>      Target skills directory (overrides SKILLS_DIR and -Client)
-  -Origin <url>    Hub origin URL
-  -List            List available platforms and skills
-  -Help            Show this help
+  -Client <name>       claude | codex | agents | cursor | opencode | windsurf
+  -Dir <path>          Target skills directory (overrides SKILLS_DIR and -Client)
+  -Origin <url>        Hub origin URL (defaults to official https://tradeskill.si)
+  -AllowCustomOrigin   Allow non-official origins (HTTPS, or HTTP for localhost only)
+  -List                List available platforms and skills
+  -Help                Show this help
 "@
 }
 
@@ -52,13 +54,40 @@ if (-not $Origin) {
     elseif ($DefaultOrigin) { $Origin = $DefaultOrigin }
 }
 if (-not $Origin) {
-    Write-Error "Missing origin. Pass -Origin https://example.com"
+    Write-Error "Missing origin. Pass -Origin https://tradeskill.si"
     exit 2
 }
 $Origin = $Origin.TrimEnd('/')
-if ($Origin -notmatch '^https?://') {
+if ($Origin -notmatch '^https?://' -or $Origin -match '[\s\x00-\x1f\\?#]') {
     Write-Error "Invalid origin URL (expected http:// or https://): $Origin"
     exit 2
+}
+$ParsedOrigin = $null
+if (-not [System.Uri]::TryCreate($Origin, [System.UriKind]::Absolute, [ref]$ParsedOrigin) -or
+    $ParsedOrigin.Scheme -notin @('http', 'https') -or
+    -not $ParsedOrigin.Host -or
+    $ParsedOrigin.UserInfo -or
+    $ParsedOrigin.Query -or
+    $ParsedOrigin.Fragment) {
+    Write-Error "Invalid origin URL (expected http:// or https://): $Origin"
+    exit 2
+}
+$OriginScheme = $ParsedOrigin.Scheme.ToLowerInvariant()
+$OriginHost = $ParsedOrigin.Host.ToLowerInvariant()
+$OriginPath = $ParsedOrigin.AbsolutePath.TrimEnd('/')
+if (-not $AllowCustomOrigin) {
+    if ($OriginScheme -ne 'https' -or
+        $OriginHost -notin @('tradeskill.si', 'www.tradeskill.si') -or
+        -not $ParsedOrigin.IsDefaultPort -or
+        $OriginPath -ne '') {
+        Write-Error "Untrusted origin URL (only https://tradeskill.si and https://www.tradeskill.si are allowed by default; pass -AllowCustomOrigin to override): $Origin"
+        exit 2
+    }
+} elseif ($OriginScheme -eq 'http') {
+    if ($OriginHost -notin @('localhost', '127.0.0.1', '::1', '[::1]')) {
+        Write-Error "Insecure http:// origin is only allowed for localhost/127.0.0.1/[::1] testing (use https://): $Origin"
+        exit 2
+    }
 }
 
 if (-not $List -and $CleanTargets.Count -eq 0) {
@@ -281,7 +310,18 @@ try {
         $Count++
     }
     Write-Host "Done: $Count skill(s) installed in $Dest"
-    Write-Host "Next: read SKILL.md inside each installed folder, then configure the tool it requires."
+    Write-Host "Next: skills and exchange CLIs are installed separately. Read SKILL.md inside each installed folder, then refresh your AI client (start a new session or run /clear if supported)."
+    $InstalledIds = @($Selected | ForEach-Object { $_.id })
+    if ($InstalledIds | Where-Object { $_ -like 'okx-cex-*' }) {
+        if (-not (Get-Command okx -ErrorAction SilentlyContinue)) {
+            Write-Host "Missing CLI dependency: 'okx' was not found in PATH. Install Node.js >= 18, then run: npm install -g @okx_ai/okx-trade-cli@1.5.1 (verify with: okx --version)."
+        } else {
+            Write-Host "Detected local 'okx' CLI. Verify version with: okx --version"
+        }
+        if ($InstalledIds -contains 'okx-cex-market') {
+            Write-Host 'Optional keyless first run (only confirmed public read-only "okx market ..." commands skip auth; account/trade/unknown commands still require auth): ask your AI "只查询 BTC-USDT 现货最新价，显示数据来源和查询时间" (or run: okx market ticker BTC-USDT --json).'
+        }
+    }
 } finally {
     [System.IO.Directory]::Delete($Tmp, $true)
 }

@@ -2,7 +2,7 @@
   "name": "crypto-trading-skills",
   "repository": "https://github.com/0xethanq/crypto-trading-skills",
   "homepage": "https://tradeskill.si",
-  "generatedAt": "2026-12-14T15:25:23Z",
+  "generatedAt": "2026-12-16T19:05:44Z",
   "stats": {
     "platforms": 16,
     "bundledSkills": 110,
@@ -11,6 +11,7 @@
     "companionSkills": 1,
     "officialOnlySkills": 56,
     "totalCatalogSkills": 164,
+    "communityLinkOnly": 63,
     "claudePlugins": 14
   },
   "platforms": [

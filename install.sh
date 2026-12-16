@@ -8,6 +8,7 @@ DEFAULT_ORIGIN="https://tradeskill.si"
 ORIGIN="${SKILLHUB_ORIGIN:-$DEFAULT_ORIGIN}"
 CLIENT=""
 DIR=""
+ALLOW_CUSTOM_ORIGIN=0
 LIST_ONLY=0
 TARGETS=""
 
@@ -17,11 +18,12 @@ Usage:
   curl -fsSL <origin>/install.sh | sh -s <skill-id|platform|all> [options]
 
 Options:
-  -c, --client <name>   claude | codex | agents | cursor | opencode | windsurf
-  -d, --dir <path>      Target skills directory (overrides SKILLS_DIR and --client)
-  -o, --origin <url>    Hub origin URL
-  -l, --list            List available platforms and skills
-  -h, --help            Show this help
+  -c, --client <name>      claude | codex | agents | cursor | opencode | windsurf
+  -d, --dir <path>         Target skills directory (overrides SKILLS_DIR and --client)
+  -o, --origin <url>       Hub origin URL (defaults to official https://tradeskill.si)
+  --allow-custom-origin    Allow non-official origins (HTTPS, or HTTP for localhost only)
+  -l, --list               List available platforms and skills
+  -h, --help               Show this help
 EOF
 }
 
@@ -62,7 +64,11 @@ while [ "$#" -gt 0 ]; do
       ORIGIN="${1#*=}"
       shift
       ;;
-    http://*|https://*)
+    --allow-custom-origin)
+      ALLOW_CUSTOM_ORIGIN=1
+      shift
+      ;;
+    http://*|https://*|HTTP://*|HTTPS://*)
       ORIGIN="$1"
       shift
       ;;
@@ -92,12 +98,62 @@ if [ -z "$ORIGIN" ]; then
       ;;
   esac
 fi
-[ -n "$ORIGIN" ] || { printf 'Missing origin. Pass --origin https://example.com or as an argument.\n' >&2; exit 2; }
+[ -n "$ORIGIN" ] || { printf 'Missing origin. Pass --origin https://tradeskill.si or as an argument.\n' >&2; exit 2; }
 ORIGIN="${ORIGIN%/}"
-case "$ORIGIN" in
+ORIGIN_LC="$(printf '%s' "$ORIGIN" | tr '[:upper:]' '[:lower:]')"
+case "$ORIGIN_LC" in
   http://*|https://*) ;;
   *) printf 'Invalid origin URL (expected http:// or https://): %s\n' "$ORIGIN" >&2; exit 2 ;;
 esac
+case "$ORIGIN" in
+  *[[:space:]]*|*'?'*|*'#'*|*'@'*|*'\'*)
+    printf 'Invalid origin URL: %s\n' "$ORIGIN" >&2
+    exit 2
+    ;;
+esac
+ORIGIN_NO_SCHEME="${ORIGIN_LC#*://}"
+ORIGIN_HOSTPORT="${ORIGIN_NO_SCHEME%%/*}"
+[ -n "$ORIGIN_HOSTPORT" ] || { printf 'Invalid origin URL: %s\n' "$ORIGIN" >&2; exit 2; }
+if [ "$ALLOW_CUSTOM_ORIGIN" -eq 0 ]; then
+  case "$ORIGIN_LC" in
+    https://tradeskill.si|https://www.tradeskill.si) ;;
+    *)
+      printf 'Untrusted origin URL (only https://tradeskill.si and https://www.tradeskill.si are allowed by default; pass --allow-custom-origin to override): %s\n' "$ORIGIN" >&2
+      exit 2
+      ;;
+  esac
+else
+  case "$ORIGIN_LC" in
+    https://*) ;;
+    http://*)
+      case "$ORIGIN_HOSTPORT" in
+        localhost|127.0.0.1|'[::1]') ;;
+        localhost:*)
+          ORIGIN_PORT="${ORIGIN_HOSTPORT#localhost:}"
+          case "$ORIGIN_PORT" in
+            ''|*[!0-9]*) printf 'Invalid origin URL port: %s\n' "$ORIGIN" >&2; exit 2 ;;
+          esac
+          ;;
+        127.0.0.1:*)
+          ORIGIN_PORT="${ORIGIN_HOSTPORT#127.0.0.1:}"
+          case "$ORIGIN_PORT" in
+            ''|*[!0-9]*) printf 'Invalid origin URL port: %s\n' "$ORIGIN" >&2; exit 2 ;;
+          esac
+          ;;
+        '[::1]:'*)
+          ORIGIN_PORT="${ORIGIN_HOSTPORT#'[::1]:'}"
+          case "$ORIGIN_PORT" in
+            ''|*[!0-9]*) printf 'Invalid origin URL port: %s\n' "$ORIGIN" >&2; exit 2 ;;
+          esac
+          ;;
+        *)
+          printf 'Insecure http:// origin is only allowed for localhost/127.0.0.1/[::1] testing (use https://): %s\n' "$ORIGIN" >&2
+          exit 2
+          ;;
+      esac
+      ;;
+  esac
+fi
 
 if [ "$LIST_ONLY" -eq 0 ] && [ -z "$TARGETS" ]; then
   usage >&2
@@ -143,7 +199,7 @@ fi
 
 TMP="$(mktemp -d 2>/dev/null || mktemp -d -t skillhub)"
 trap 'rm -rf "$TMP"' EXIT INT TERM
-curl -fsSL --connect-timeout 10 --max-time 60 --retry 2 -- "$ORIGIN/catalog.json" -o "$TMP/catalog.json" || { printf 'Cannot read %s/catalog.json\n' "$ORIGIN" >&2; exit 1; }
+curl -fsSL --connect-timeout 10 --max-time 60 --retry 2 -o "$TMP/catalog.json" -- "$ORIGIN/catalog.json" || { printf 'Cannot read %s/catalog.json\n' "$ORIGIN" >&2; exit 1; }
 
 if [ "$LIST_ONLY" -eq 1 ]; then
   python3 - "$TMP/catalog.json" <<'PY'
@@ -256,7 +312,7 @@ for skill in selected:
     meta_id = skill["installDir"]
     target = dest / meta_id
     package = Path(tmp) / "pkg.zip"
-    subprocess.run(["curl", "-fsSL", "--connect-timeout", "10", "--max-time", "60", "--retry", "2", "--", f"{origin}/{skill['zip']}", "-o", str(package)], check=True)
+    subprocess.run(["curl", "-fsSL", "--connect-timeout", "10", "--max-time", "60", "--retry", "2", "-o", str(package), "--", f"{origin}/{skill['zip']}"], check=True)
     with package.open("rb") as stream:
         digest = hashlib.sha256()
         for block in iter(lambda: stream.read(1024 * 1024), b""):
@@ -318,6 +374,14 @@ for skill in selected:
     print(f"Installed {meta_id} -> {target}")
 
 print(f"Done: {len(selected)} skill(s) installed in {dest}")
+installed_ids = [s['id'] for s in selected]
+if any(sid.startswith('okx-cex-') for sid in installed_ids):
+    if not shutil.which('okx'):
+        print("Missing CLI dependency: 'okx' was not found in PATH. Skills and OKX CLI are installed separately. Install Node.js >= 18, then run: npm install -g @okx_ai/okx-trade-cli@1.5.1 (verify with: okx --version).")
+    else:
+        print("Detected local 'okx' CLI. Verify version with: okx --version")
+    if 'okx-cex-market' in installed_ids:
+        print('Optional keyless first run (only confirmed public read-only "okx market ..." commands skip auth; account/trade/unknown commands still require auth): ask your AI "只查询 BTC-USDT 现货最新价，显示数据来源和查询时间" (or run: okx market ticker BTC-USDT --json).')
 PY
 
-printf 'Next: read SKILL.md inside each installed folder, then configure the tool it requires.\n'
+printf 'Next: skills and exchange CLIs are installed separately. Read SKILL.md inside each installed folder, then refresh your AI client (start a new session or run /clear if supported).\n'

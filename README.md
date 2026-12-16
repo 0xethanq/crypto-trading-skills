@@ -21,22 +21,28 @@
 
 - **Zero custody**: API keys, passphrases, and wallet keys stay strictly inside your local exchange CLI or SDK.
 - **Built-in funding scanner**: Flagship `tradeskill` includes `skills/tradeskill/scripts/funding_scanner.py` (Python stdlib, zero keys) normalizing 1h vs 8h perp funding rates & mark-price basis across **Hyperliquid, OKX, Gate, Bitget, Binance, and Bybit**.
-- **Commit-pinned provenance**: All 108 bundled exchange & DEX skills preserve upstream MIT / Apache-2.0 `LICENSE` files, `SKILL.md` specs, and `references/`.
+- **Commit-pinned provenance & clear counting scope**: Same-source counts — **16** platforms · **164** official catalog skills (**108** bundled redistributable MIT/Apache-2.0 skills + **56** upstream link-only targets) · **63** OKX community link-only items on the web directory (disjoint, never summed into official totals). This repo bundles **110** skills total (`108` official exchange/DEX + `1` `tradeskill` router + `1` `astraquant-ops` companion).
+- **License boundary**: The root `LICENSE` (MIT) covers only this exported repo's scaffold, router, and first-party companion code—not the TradeSkill website or third-party upstream content (each bundled skill preserves its own original MIT or Apache-2.0 `LICENSE`).
 - **Standard distribution**: Works out of the box with `npx skills add`, Claude Code `/plugin marketplace add`, Cursor Plugins, and SHA-256 verified shell/PowerShell installers.
 
 ---
 
 ## Quick Start
 
-### 1. Universal Skills CLI (`npx skills`)
+### 1. Universal Skills CLI (`npx skills`, Preferred)
+
+Preferred pure-file installation directly from GitHub with zero remote script execution:
 
 ```sh
 # Interactive picker across all 110 bundled skills
 npx skills add 0xethanq/crypto-trading-skills
 
+# Preferred single-skill install targeting an agent
+npx skills add 0xethanq/crypto-trading-skills --skill <name> -a <agent>
+
 # Direct install by skill name
 npx skills add 0xethanq/crypto-trading-skills --skill tradeskill
-npx skills add 0xethanq/crypto-trading-skills --skill hyperliquid-market-data
+npx skills add 0xethanq/crypto-trading-skills --skill hyperliquid-market-data -a claude-code
 npx skills add 0xethanq/crypto-trading-skills --skill okx-cex-trade
 npx skills add 0xethanq/crypto-trading-skills --skill kraken-market-intel
 npx skills add 0xethanq/crypto-trading-skills --skill swap-planner
@@ -70,17 +76,23 @@ python3 skills/tradeskill/scripts/funding_scanner.py --symbols BTC,ETH,SOL,HYPE 
 
 ### 4. SHA-256 Verified Direct Installer
 
-Accepts a skill ID, venue slug (`hyperliquid`, `kraken`, `okx`, `htx`), or `all`:
+Accepts a skill ID, venue slug (`hyperliquid`, `kraken`, `okx`, `htx`), or `all`.
+
+> **Security note**: Never run scripts fetched from the network without inspecting their contents first. Only download installers from the official TradeSkill origin (`https://tradeskill.si`), verify the downloaded file only contacts `https://tradeskill.si` (or allowlisted origins), and run it only after explicit user confirmation.
 
 ```sh
-# macOS / Linux
-curl -fsSL "https://tradeskill.si/install.sh" | sh -s hyperliquid-market-data
-curl -fsSL "https://tradeskill.si/install.sh" | sh -s -- --client cursor kraken
+# macOS / Linux (download, inspect, confirm, then run)
+curl -fsSL "https://tradeskill.si/install.sh" -o tradeskill-install.sh
+less tradeskill-install.sh
+sh tradeskill-install.sh hyperliquid-market-data
+sh tradeskill-install.sh --client cursor kraken
 ```
 
 ```powershell
-# Windows PowerShell
-powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskill.si/install.ps1'))) hyperliquid-market-data"
+# Windows PowerShell (download, inspect, confirm, then run)
+Invoke-WebRequest 'https://tradeskill.si/install.ps1' -OutFile .\tradeskill-install.ps1
+Get-Content .\tradeskill-install.ps1
+.\tradeskill-install.ps1 hyperliquid-market-data
 ```
 
 ### 5. Prompt-Based Install
@@ -366,11 +378,11 @@ Full bilingual documentation on [tradeskill.si/en/guides.html](https://tradeskil
 
 ---
 
-## Exchange Fee Rebates (Optional Cost Reduction)
+## Exchange Referral Channels (Optional)
 
-Verified official registration links listed on [tradeskill.si/en/rebates.html](https://tradeskill.si/en/rebates.html) for traders opening isolated bot sub-accounts (existing accounts remain compatible with all skills):
+Optional official registration links listed on [tradeskill.si/en/rebates.html](https://tradeskill.si/en/rebates.html) for users who choose to open a dedicated bot sub-account (existing accounts remain compatible with all skills):
 
-| Exchange | Invite Code | Rebate | Official Link |
+| Exchange | Invite Code | Indicative Rate (Subject to Exchange Rules) | Official Link |
 |---|---|---|---|
 | **OKX** | `48039151` | **20%** | [Official Invite Link](https://www.okx.com/join/48039151) |
 | **Gate** | `MCHDBKYF` | **20%** | [Official Invite Link](https://www.gate.com/share/MCHDBKYF) |

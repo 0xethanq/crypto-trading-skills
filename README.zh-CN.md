@@ -21,22 +21,28 @@
 
 - **零托管凭证**：所有 API Key、Passphrase 与钱包私钥仅保存在本地官方 CLI/SDK 配置中。
 - **内置免密跨所资金费率扫描器**：总技能 `tradeskill` 自带零依赖 `skills/tradeskill/scripts/funding_scanner.py`，自动折算 **Hyperliquid（1h）与 OKX / Gate / Bitget / Binance / Bybit（8h）** 的等效资金费率、年化 APR 与标记价基差。
-- **上游 Commit 锁定**：仓内 108 个交易所与 DEX 技能完整保留上游 MIT / Apache-2.0 `LICENSE`、`SKILL.md` 及 `references/`。
+- **同源统计口径**：全站覆盖 **16 家平台** · **164 个官方目录项**（**108 个**可再分发直装技能 + **56 个**仅官方源外链项，含 Gate、Binance Web3、BingX、BitMart 等）；站点另索引 **63 个** OKX 社区外链项（独立口径，不与官方项相加）。本导出仓共打包 **110 个**可安装技能（`108` 个官方直装技能 + `1` 个 `tradeskill` 路由技能 + `1` 个 `astraquant-ops` 伴生技能）。
+- **许可边界说明**：本仓库根目录 MIT `LICENSE` 仅覆盖导出仓脚手架、路由技能与自研伴生代码，不覆盖 TradeSkill 整站或变更第三方技能授权（仓内 108 个第三方技能各自保留原 MIT / Apache-2.0 `LICENSE`）。
 - **标准分发格式**：原生支持 `npx skills add`、Claude Code `/plugin marketplace add`、Cursor 插件与带 SHA-256 校验的安装脚本。
 
 ---
 
 ## 快速开始
 
-### 1. 通用 Skills CLI（`npx skills`）
+### 1. 通用 Skills CLI（`npx skills`，首选）
+
+首选纯文件安装路径，直接从 GitHub 拉取技能文件，无需执行远端脚本：
 
 ```sh
 # 交互浏览全部 110 个直装技能
 npx skills add 0xethanq/crypto-trading-skills
 
-# 按技能名直接安装
+# 首选按技能名与客户端直装
+npx skills add 0xethanq/crypto-trading-skills --skill <name> -a <agent>
+
+# 按技能名直接安装示例
 npx skills add 0xethanq/crypto-trading-skills --skill tradeskill
-npx skills add 0xethanq/crypto-trading-skills --skill hyperliquid-market-data
+npx skills add 0xethanq/crypto-trading-skills --skill hyperliquid-market-data -a claude-code
 npx skills add 0xethanq/crypto-trading-skills --skill okx-cex-trade
 npx skills add 0xethanq/crypto-trading-skills --skill kraken-market-intel
 npx skills add 0xethanq/crypto-trading-skills --skill swap-planner
@@ -70,17 +76,23 @@ python3 skills/tradeskill/scripts/funding_scanner.py --symbols BTC,ETH,SOL,HYPE 
 
 ### 4. SHA-256 校验安装脚本
 
-支持传入单个技能 ID、平台名（`hyperliquid`、`okx`、`kraken`、`htx`）或 `all`：
+支持传入单个技能 ID、平台名（`hyperliquid`、`okx`、`kraken`、`htx`）或 `all`。
+
+> **安全提示**：切勿未经审阅直接执行从网络获取的脚本；安装脚本只应从官方站点（`https://tradeskill.si`）获取。请先下载到本地文件，打开审阅内容并确认仅访问官方域名（`https://tradeskill.si` / 白名单 origin），经用户确认后再执行。
 
 ```sh
-# macOS / Linux
-curl -fsSL "https://tradeskill.si/install.sh" | sh -s hyperliquid-market-data
-curl -fsSL "https://tradeskill.si/install.sh" | sh -s -- --client cursor kraken
+# macOS / Linux（先下载、审阅确认，再执行）
+curl -fsSL "https://tradeskill.si/install.sh" -o tradeskill-install.sh
+less tradeskill-install.sh
+sh tradeskill-install.sh hyperliquid-market-data
+sh tradeskill-install.sh --client cursor kraken
 ```
 
 ```powershell
-# Windows PowerShell
-powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskill.si/install.ps1'))) hyperliquid-market-data"
+# Windows PowerShell（先下载、审阅确认，再执行）
+Invoke-WebRequest 'https://tradeskill.si/install.ps1' -OutFile .\tradeskill-install.ps1
+Get-Content .\tradeskill-install.ps1
+.\tradeskill-install.ps1 hyperliquid-market-data
 ```
 
 ### 5. 对话提示词安装
@@ -366,11 +378,11 @@ powershell -NoProfile -Command "& ([scriptblock]::Create((irm 'https://tradeskil
 
 ---
 
-## 官方交易所手续费返佣（可选降本渠道）
+## 合作交易所邀请渠道（可选）
 
-以下为 [tradeskill.si/rebates.html](https://tradeskill.si/rebates.html) 核验的官方邀请入口，适合为自动化策略开立隔离实盘小号（老账号可直接免费使用全部技能）：
+以下为 [tradeskill.si/rebates.html](https://tradeskill.si/rebates.html) 收录的可选官方邀请入口，供按需开设独立限额子账户参考（已有账号可直接免费使用全部技能）：
 
-| 交易所 | 邀请码 | 返佣比例 | 官方注册入口 |
+| 交易所 | 邀请码 | 参考返佣（以交易所规则为准） | 官方注册入口 |
 |---|---|---|---|
 | **OKX** | `48039151` | **20%** | [官方海外链接](https://www.okx.com/join/48039151) · [官方备用链接](https://www.mitxcqvwnhj.com/join/48039151) |
 | **Gate** | `MCHDBKYF` | **20%** | [官方海外链接](https://www.gate.com/share/MCHDBKYF) · [官方备用链接](https://www.gatewebsite.com/share/MCHDBKYF) |
