@@ -2,6 +2,8 @@
 
 # TradeSkill
 
+<a href="https://github.com/0xethanq"><img src="https://raw.githubusercontent.com/0xethanq/0xethanq/main/assets/fay.png" width="36" height="36" align="absmiddle" alt="" /> 维护者 小菲鹅 FAY</a>
+
 **面向 AI 编程助手的加密货币交易技能仓库 — 110 个直装技能 · 164 个目录索引 · 16 家交易所与 DEX**
 
 [English](README.md) · **简体中文** · [站点目录](https://tradeskill.si/) · [上游锁版清单](SOURCES.md) · AstraQuant: [门户](https://astraquant.top/) · [OKX](https://okx.astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)

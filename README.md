@@ -2,6 +2,8 @@
 
 # TradeSkill
 
+<a href="https://github.com/0xethanq"><img src="https://raw.githubusercontent.com/0xethanq/0xethanq/main/assets/fay.png" width="36" height="36" align="absmiddle" alt="" /> Maintained by 小菲鹅 FAY</a>
+
 **Commit-pinned crypto trading skills for AI coding agents — 110 bundled skills · 164 catalog entries · 16 exchanges & DEXs**
 
 **English** · [简体中文](README.zh-CN.md) · [Web Directory](https://tradeskill.si/en/) · [Commit Locks](SOURCES.md) · AstraQuant: [Portal](https://astraquant.top/en/) · [OKX](https://okx.astraquant.top/) · [Gate](https://gate.astraquant.top/) · [Binance](https://bn.astraquant.top/)
